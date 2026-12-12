@@ -1,6 +1,6 @@
 # PlateUp
 
-Weeknight dinner decider: save what's in your kitchen, pick a mood (Quick, Healthy, Comfort, Keto, Budget) and swipe to tonight's dinner.
+Meal planner for breakfast, lunch and dinner: pick a goal (Quick, Healthy, Comfort, Keto, Budget), get meal ideas from what's in your kitchen or a shopping list for what to buy, then cook step by step.
 
 © 2026 Ravi Kant Bhagat · Firstbeam Labs. All rights reserved. See `LICENSE.txt`.
 
