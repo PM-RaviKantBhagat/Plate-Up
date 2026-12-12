@@ -205,3 +205,45 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-l
 @media(min-width:600px){.screen-home{padding-top:44px}.home-intro{margin-top:42px}.home-intro h1{font-size:42px}.mood-card{min-height:102px}.home-bottom{margin-top:43px}}
 @media(max-width:360px){.screen{padding-left:18px;padding-right:18px}.home-intro h1{font-size:34px}.mood-card{gap:10px}.deck-stack{height:450px}.swipe-content{padding:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* ---- PlateUp warm editorial refresh (keeps the live app structure and behaviour) ---- */
+:root{
+  --font-sans:"DM Sans",sans-serif;
+  --font-heading:"Playfair Display",serif;
+  --leaf:#dfe9df;--leaf-ink:#244d3c;
+  --slate:#7b887c;--slate-tint:#edf0e8;--slate-ink:#516352;
+  --mint:#e8efe5;--full-tint:#e8efe5;--full-ink:#244d3c;
+  --warm-grey:#9a9d8f;--quick-tint:#f4eedf;--healthy-tint:#e8efe5;
+  --comfort-tint:#f2e9e6;--desktop:#f7f4eb;
+  --card-shadow:0 12px 32px -10px rgba(32,53,43,.12);
+  --background:#fffdf8;--foreground:#20352b;--card:#fffdf8;
+  --primary:#244d3c;--primary-foreground:#fffdf8;
+  --muted:#f1eee5;--muted-foreground:#758078;--border:#e7e3d8;
+}
+body{background:var(--desktop);color:var(--foreground)}
+.phone-shell{background:var(--background);box-shadow:0 0 70px rgba(32,53,43,.08)}
+h1,h2,h3{font-family:var(--font-heading)}
+.home-intro h1{font-weight:700;letter-spacing:-1.1px;line-height:1.12}
+.page-heading h1,.swipe-content h2,.pick-card h1,.celebration h1,.recipe-hero h1{font-weight:700;letter-spacing:-.65px}
+.eyebrow{letter-spacing:1.8px;color:#778276}
+.kitchen-card,.dish-row,.summary-card,.auth-card,.pick-card,.swipe-card,.quick-link,.choice{
+  background:var(--card);border-color:var(--border);box-shadow:var(--card-shadow)
+}
+.kitchen-card,.mood-card,.dish-row,.summary-card,.auth-card,.empty-card,.quick-link,.choice,.pick-card{
+  border-radius:20px
+}
+.mood-card{border-color:#e7e3d8;box-shadow:0 6px 20px rgba(32,53,43,.035)}
+.mood-card:hover{box-shadow:var(--card-shadow)}
+.primary-button,.add-button,.tonight-action{background:var(--primary);color:var(--primary-foreground)}
+.primary-button{border-radius:15px;box-shadow:0 7px 18px rgba(36,77,60,.16)}
+.primary-button:hover{background:#315e4b}
+.ingredient.owned{background:#dfe9df;color:#244d3c;border-color:#d2dfd2}
+.mood-chip,.badge.full,.yours{background:#e8efe5;color:#244d3c}
+.quick{background:#f4eedf}.healthy{background:#e8efe5}.comfort{background:#f2e9e6}
+.ai-card,.grab-note,.allergy{background:#f4f0e5;border-color:#e7e3d8}
+.dock{background:linear-gradient(to bottom,transparent,var(--background) 27%)}
+.toast{background:#20352b;color:#fffdf8}
+@media(min-width:600px){
+  .phone-shell{border-left:1px solid rgba(231,227,216,.75);border-right:1px solid rgba(231,227,216,.75)}
+}
