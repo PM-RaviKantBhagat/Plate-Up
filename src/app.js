@@ -163,7 +163,8 @@ onboard:()=>{const o=S.ob;const N=o.edit?3:4,st=Math.min(o.step,N-1);const prog=
   <button class="choice" data-act="obplan"><big>🛒</big><div><strong>No, tell me what to buy</strong><span>A week of ${esc(MB[o.goal]?MB[o.goal].name.toLowerCase():'')} meals and a shopping list for it</span></div></button>
   <button class="choice" data-act="obhave"><big>🧊</big><div><strong>Yes, show me what I can cook</strong><span>Tap what's in your kitchen</span></div></button></div>
   ${dock(`<button class="text-button" data-act="obback">Back</button>`)}`;
-  return`${prog}<div class="page-heading"><div class="eyebrow">${lbl}</div><h1>What's in your<br>kitchen?</h1><p>Tap a few. You can add more later.</p></div><div class="chips">${STARTER.filter(i=>IB[i]&&(o.diet==='nonveg'||!NONVEG.has(i))&&!(o.diet==='veg'&&EGGY.has(i))).map(i=>{const on=has(S.draft,i);return`<button class="ingredient toggle ${on?'owned':'off'}" aria-pressed="${on}" data-act="toggle" data-id="${esc(i)}">${on?'✓ ':''}${esc(IB[i].name)}</button>`}).join('')}</div>
+  return`${prog}<div class="page-heading"><div class="eyebrow">${lbl}</div><h1>What's in your<br>kitchen?</h1><p>Tap a few, or add ingredients below to improve your matches.</p></div><div class="chips">${STARTER.filter(i=>IB[i]&&(o.diet==='nonveg'||!NONVEG.has(i))&&!(o.diet==='veg'&&EGGY.has(i))).map(i=>{const on=has(S.draft,i);return`<button class="ingredient toggle ${on?'owned':'off'}" aria-pressed="${on}" data-act="toggle" data-id="${esc(i)}">${on?'✓ ':''}${esc(IB[i].name)}</button>`}).join('')}</div>
+  <div class="section-label" style="margin-top:24px"><h2>Add more ingredients</h2></div><div class="input-box"><input id="obaddin" type="text" aria-label="Add more ingredients" placeholder="e.g. mushrooms, lentils, carrots"><button class="add-button" aria-label="Add ingredients" data-act="obaddings">${ic('plus')}</button></div><p class="muted-text" style="margin:8px 0 0">Separate multiple ingredients with commas. Ingredients in PlateUp's list improve recipe matching.</p>${S.hint?`<p class="hint" role="status">${esc(S.hint)}</p>`:''}<div class="chips selected-chips">${S.draft.filter(k=>!k.ingredientId).map(k=>`<button class="ingredient owned removable" data-act="rm" data-id="${esc(k.id)}" aria-label="Remove ${esc(kname(k))}">${esc(kname(k))}${ic('x')}</button>`).join('')}</div>
   ${dock(`<button class="primary-button" data-act="obdone" ${S.saving?'disabled':''}>${S.saving?'Saving…':`Show me meals ${ic('arrow-right')}`}</button><button class="text-button" data-act="obback">Back</button>`)}`},
 home:()=>{const k=S.kitchen,dl=DIETS.find(x=>x[0]===(prefs().diet||'nonveg'));return`<div class="brand"><span class="brand-icon">🍽️</span> PlateUp <button class="diet-pill" data-act="prefs" aria-label="Change diet and goal">${dl[1]} ${dl[2].split('-')[0]}</button>${S.guest?'<button class="signout" data-act="signin">Sign in</button>':'<button class="signout" data-act="signout">Sign out</button>'}</div>
 <div class="home-intro"><div class="eyebrow">${firstName()?esc('HI '+firstName().toUpperCase()+' · '):''}LESS THINKING. MORE EATING.</div><h1>What's for<br>${mealName(S.meal)}<span class="teal-text">?</span></h1><p>Pick a meal and a mood. We'll match it to your kitchen.</p></div>
@@ -290,11 +291,11 @@ document.addEventListener('input',e=>{if(e.target.id==='ksearch'){S.ksearch=e.ta
 document.addEventListener('keydown',e=>{
   if(S.screen==='deck'){const k={ArrowRight:'tonight',ArrowLeft:'later',ArrowUp:'skip'}[e.key];if(k){e.preventDefault();decide(k)}}
   if(S.screen==='cook'&&!S.cook.done){if(e.key==='ArrowRight'){e.preventDefault();$('[data-act=cooknext]')&&$('[data-act=cooknext]').click()}if(e.key==='ArrowLeft'&&S.cook.i>0){e.preventDefault();$('[data-act=cookprev]').click()}}
-  if(e.key==='Enter'&&!e.shiftKey&&e.target.id==='addin'){e.preventDefault();addIngs()}
+  if(e.key==='Enter'&&!e.shiftKey&&['addin','obaddin'].includes(e.target.id)){e.preventDefault();addIngs(e.target.id)}
   if(e.key==='Enter'&&e.target.id==='ownin'){e.preventDefault();addOwn()}
 });
-function addIngs(){
-  const box=$('#addin'),val=box.value;
+function addIngs(inputId='addin'){
+  const box=$('#'+inputId),val=box.value;
   const parts=val.split(/[\n,;]+/).map(s=>s.replace(/\b\d+(\.\d+)?\s*(kg|g|gm|gms|grams?|ml|l|litres?|liters?|lbs?|oz|pcs|pc|packets?|packs?|dozen|bunch|cans?|tins?|x)\b/gi,'').replace(/^[\s\-\*•\d.)x]+/,'').replace(/\s+/g,' ').trim().slice(0,60)).filter(Boolean);
   if(!parts.length){S.hint='Type an ingredient first, or paste a list separated by commas or new lines.';render();return}
   let added=0,custom=0;
@@ -302,7 +303,7 @@ function addIngs(){
     if(iid){if(!has(S.draft,iid)){S.draft.push({id:uid(),ingredientId:iid,customName:null});added++}}
     else if(!S.draft.some(k=>k.customName&&k.customName.toLowerCase()===p.toLowerCase())){S.draft.push({id:uid(),ingredientId:null,customName:p.charAt(0).toUpperCase()+p.slice(1)});custom++}});
   S.hint=(added||custom)?`Added ${added+custom}.`+(custom?` ${custom} not in our recipe list yet, so ${custom===1?"it won't":"they won't"} count toward matches.`:''):'These items are already in your kitchen.';
-  render();$('#addin').focus();
+  render();const next=$('#'+inputId);if(next)next.focus();
 }
 function addOwn(){const v=$('#ownin').value.trim();if(!v)return;addRow(null,v);render();$('#ownin').focus()}
 function friendly(e){
@@ -413,6 +414,7 @@ document.addEventListener('click',async e=>{
     case 'toggle':S.draft=has(S.draft,id)?S.draft.filter(k=>k.ingredientId!==id):[...S.draft,{id:uid(),ingredientId:id,customName:null}];render();break;
     case 'rm':S.draft=S.draft.filter(k=>k.id!==id);render();break;
     case 'addings':addIngs();break;
+    case 'obaddings':addIngs('obaddin');break;
     case 'clear':S.draft=[];S.hint='Kitchen cleared. Tap Save kitchen to keep it empty.';render();break;
     case 'save':S.saving=true;S.saveErr='';render();
       try{await saveKitchen(S.draft);S.saving=false;log('kitchen_saved');toast('Kitchen saved');go('home')}
