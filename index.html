@@ -221,6 +221,139 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-l
 @media(min-width:600px){.screen-home{padding-top:44px}.home-intro{margin-top:42px}.home-intro h1{font-size:42px}.mood-card{min-height:102px}.home-bottom{margin-top:43px}}
 @media(max-width:360px){.screen{padding-left:18px;padding-right:18px}.home-intro h1{font-size:34px}.mood-card{gap:10px}.deck-stack{height:450px}.swipe-content{padding:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.quick-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.quick-link{border:1px solid var(--border);background:var(--card);border-radius:16px;padding:14px 12px;text-align:left;display:flex;flex-direction:column;gap:4px;box-shadow:var(--card-shadow);min-height:72px}
+.quick-link strong{font-family:var(--font-heading);font-size:14px;font-weight:800}
+.quick-link span{font-size:10px;color:var(--muted-foreground)}
+.keto{background:oklch(0.95 0.03 150)}.budget{background:oklch(0.955 0.03 75)}
+.diet-pill{margin-left:auto;font-family:var(--font-sans);font-size:11px;font-weight:600;letter-spacing:0;border:1px solid var(--border);border-radius:100px;padding:6px 10px;background:var(--card);color:var(--foreground);min-height:32px}
+.diet-pill+.signout{margin-left:6px}
+.chip-row{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;margin:-4px 0 6px;scrollbar-width:none}
+.chip-row::-webkit-scrollbar{display:none}
+.fchip{flex:none;border:1px solid var(--border);background:var(--card);border-radius:100px;padding:8px 12px;font-size:11px;font-weight:600;min-height:36px;color:var(--foreground)}
+.fchip.on{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+button.dish-row{width:100%;text-align:left;color:var(--foreground)}
+.dish-copy .meta{color:var(--muted-foreground)}
+.ai-card{margin-top:18px;border:1px dashed var(--primary);border-radius:16px;padding:16px;background:var(--mint);display:flex;flex-direction:column;gap:10px}
+.ai-card p{font-size:12px;line-height:1.6;color:var(--foreground)}
+.ai-card .primary-button{min-height:48px}
+.recipe-hero{text-align:center;padding:10px 0 6px}
+.recipe-hero .pick-emoji{margin:6px 0 10px;font-size:84px}
+.recipe-hero h1{font-size:28px;font-weight:800;letter-spacing:-1px;line-height:1.25}
+.recipe-meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
+.recipe-meta span{font-size:11px;font-weight:600;border-radius:100px;padding:6px 10px;background:var(--card);border:1px solid var(--border)}
+.rsec{margin-top:22px}
+.rsec h2{font-size:15px;font-weight:800;margin-bottom:10px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 14px;font-size:13px;line-height:1.6}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--primary);font-weight:800;display:grid;place-items:center;font-size:12px}
+.row-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.sec-button{min-height:48px;border-radius:14px;border:1px solid var(--border);background:var(--card);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--foreground);text-decoration:none}
+.sec-button.on{border-color:oklch(0.6 0.18 20);color:oklch(0.5 0.18 20)}
+.yt{background:oklch(0.55 0.2 27);border-color:oklch(0.55 0.2 27);color:#fff}
+.report{display:block;text-align:center;margin-top:16px;font-size:11px;color:var(--muted-foreground)}
+.ai-label{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.5px;color:var(--primary);background:var(--mint);border-radius:100px;padding:5px 9px}
+.screen-cook{padding-bottom:40px;display:flex;flex-direction:column;min-height:100dvh}
+.cook-step{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:20px 0}
+.cook-step .eyebrow{font-size:11px}
+.cook-step p{font-family:var(--font-heading);font-size:26px;line-height:1.4;font-weight:700;letter-spacing:-.4px}
+.timer{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 14px}
+.timer b{font-family:var(--font-heading);font-size:28px;font-variant-numeric:tabular-nums;flex:1}
+.timer.done{border-color:var(--primary);background:var(--mint)}
+.cook-nav{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.cook-dots{display:flex;gap:5px;justify-content:center;margin-top:8px}
+.cook-dots i{width:7px;height:7px;border-radius:50%;background:var(--border)}
+.cook-dots i.on{background:var(--primary)}
+.rate{display:flex;gap:12px;justify-content:center;margin:20px 0}
+.rate button{width:84px;height:84px;border-radius:24px;border:1px solid var(--border);background:var(--card);font-size:38px;box-shadow:var(--card-shadow)}
+.rate button.on{border-color:var(--primary);background:var(--mint)}
+.choice-list{display:grid;gap:10px}
+.choice{width:100%;text-align:left;border:1.5px solid var(--border);background:var(--card);border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center;min-height:72px;color:var(--foreground)}
+.choice.on{border-color:var(--primary);background:var(--mint)}
+.choice big{font-size:30px}
+.choice strong{display:block;font-family:var(--font-heading);font-size:16px}
+.choice span{font-size:11px;color:var(--muted-foreground)}
+.ob-progress{display:flex;gap:6px;margin:4px 0 22px}
+.ob-progress i{flex:1;height:4px;border-radius:4px;background:var(--border)}
+.ob-progress i.on{background:var(--primary)}
+.guest-btn{min-height:48px;width:100%;border-radius:16px;border:1px solid var(--border);background:transparent;font-size:13px;font-weight:600;color:var(--primary)}
+.guest-banner{display:flex;gap:10px;align-items:center;background:var(--slate-tint);border-radius:14px;padding:11px 13px;font-size:11px;line-height:1.5;color:var(--slate-ink);margin-top:14px}
+.guest-banner button{margin-left:auto;font-weight:700;color:var(--primary);font-size:12px;flex:none;min-height:36px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--muted);border-radius:14px;padding:4px;gap:4px}
+.seg button{min-height:42px;border-radius:11px;font-size:13px;font-weight:600;color:var(--muted-foreground)}
+.seg button.on{background:var(--card);color:var(--foreground);box-shadow:var(--card-shadow)}
+.plan-day{display:flex;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--border)}
+.plan-day .d{width:38px;font-size:10px;font-weight:700;color:var(--muted-foreground);letter-spacing:.5px}
+.plan-day button{flex:1;text-align:left;display:flex;gap:10px;align-items:center;font-size:12px;font-weight:600;color:var(--foreground);min-height:36px}
+.shop-group h3{font-size:11px;letter-spacing:1px;color:var(--muted-foreground);margin:16px 0 8px;font-weight:700}
+.shop-item{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+.shop-item input{width:20px;height:20px;accent-color:var(--primary);flex:none}
+.shop-item small{margin-left:auto;color:var(--muted-foreground);font-size:10px;white-space:nowrap}
+.shop-item.have{color:var(--muted-foreground)}
+.shop-item.have span{text-decoration:line-through}
+.week-tabs{display:flex;gap:6px;margin:12px 0}
+.empty-state{text-align:center;padding:30px 10px;color:var(--muted-foreground);font-size:13px;line-height:1.7}
+.empty-state big{display:block;font-size:46px;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--foreground);color:var(--background);padding:10px 16px;border-radius:100px;font-size:12px;font-weight:600;z-index:50;animation:screen-in .2s ease both;max-width:90vw;text-align:center}
+
+/* ---- Ant Design 5 design tokens, applied to PlateUp's brand (colorPrimary #136F63) ---- */
+:root{
+  --ant-primary:#136f63;--ant-primary-hover:#297d6f;--ant-primary-active:#094a43;
+  --ant-error:#d9483b;--ant-error-bg:#fff4f0;
+  --ant-font:14px;--ant-font-sm:12px;--ant-font-lg:16px;--ant-font-xl:20px;
+  --ant-h1:38px;--ant-h2:30px;--ant-h3:24px;--ant-h4:20px;--ant-h5:16px;
+  --ant-radius-sm:6px;--ant-radius:8px;--ant-radius-lg:12px;--ant-radius-card:16px;
+  --ant-xxs:4px;--ant-xs:8px;--ant-sm:12px;--ant-md:16px;--ant-lg:24px;--ant-xl:32px;
+  --ant-control-lg:48px;
+  --ant-ease-out:cubic-bezier(0.215,0.61,0.355,1);--ant-ease-in-out:cubic-bezier(0.645,0.045,0.355,1);--ant-ease-out-back:cubic-bezier(0.12,0.4,0.29,1.46);
+  --ant-fast:.1s;--ant-mid:.2s;--ant-slow:.3s;
+  --ant-shadow-1:0 1px 2px 0 rgba(0,0,0,.03),0 1px 6px -1px rgba(0,0,0,.02),0 2px 4px 0 rgba(0,0,0,.02);
+  --ant-shadow-2:0 6px 16px 0 rgba(0,0,0,.08),0 3px 6px -4px rgba(0,0,0,.12),0 9px 28px 8px rgba(0,0,0,.05);
+  --card-shadow:var(--ant-shadow-1);
+}
+body{font-size:var(--ant-font);line-height:1.5714}
+/* readable type: nothing below Ant's small size (12px) for body copy */
+.eyebrow{font-size:11px;letter-spacing:1.2px}
+.home-intro p,.page-heading p,.muted-text,.pantry-note,.hint,.sample-note,.dish-copy p,.badge,.home-footer,.legal,.allergy,.mood-copy>span,.kitchen-preview .owned,.ingredient,.add-dish-section>p,.deck-hint,.skip-caption,.pantry-short,.summary-pill,.count,.copyright,.auth-msg,.quick-link span,.fchip,.choice span{font-size:var(--ant-font-sm)}
+.dish-copy h3,.shortlist-row .dish-copy h3{font-size:var(--ant-font)}
+.page-heading p,.home-intro p{line-height:1.6667}
+.home-bottom{font-size:10px}
+/* shape: Ant radii scaled for touch */
+.primary-button,.google-btn,.sec-button,.guest-btn,.install{border-radius:var(--ant-radius-lg);min-height:var(--ant-control-lg)}
+.primary-button{min-height:52px}
+.kitchen-card,.mood-card,.dish-row,.auth-card,.summary-card,.empty-card,.quick-link,.choice,.ai-card,.steps li,.timer,.pick-card,.swipe-card{border-radius:var(--ant-radius-card)}
+.input-box,.auth-card input,.add-button{border-radius:var(--ant-radius-lg)}
+.badge,.mood-chip,.fchip,.ingredient{border-radius:100px}
+/* depth: Ant's layered shadows */
+.kitchen-card,.dish-row,.auth-card,.summary-card,.quick-link,.pick-card{box-shadow:var(--ant-shadow-1)}
+.swipe-card{box-shadow:var(--ant-shadow-2)}
+.mood-card:hover,.quick-link:hover,button.dish-row:hover{box-shadow:var(--ant-shadow-2);transform:translateY(-1px)}
+/* motion: Ant durations and easing */
+.mood-card,.quick-link,button.dish-row,.choice,.fchip,.primary-button,.sec-button,.round-action{transition:transform var(--ant-mid) var(--ant-ease-out),box-shadow var(--ant-mid) var(--ant-ease-out),background-color var(--ant-mid) var(--ant-ease-out),border-color var(--ant-mid) var(--ant-ease-out)}
+.primary-button:hover{filter:none;background:var(--ant-primary-hover)}
+.primary-button:active{background:var(--ant-primary-active);transform:scale(.99)}
+.sec-button:hover,.guest-btn:hover,.google-btn:hover,.fchip:hover{border-color:var(--ant-primary-hover);color:var(--ant-primary-hover)}
+.yt:hover{color:#fff!important;filter:brightness(1.08)}
+.choice:hover{border-color:var(--ant-primary-hover)}
+@keyframes screen-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.screen{animation:screen-in var(--ant-slow) var(--ant-ease-out) both}
+/* focus: Ant-style outline ring */
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--ant-primary-hover);outline-offset:2px}
+.auth-card input:focus,.input-box:focus-within{border-color:var(--ant-primary-hover);box-shadow:0 0 0 3px rgba(19,111,99,.12);outline:none}
+.input-box textarea:focus,.input-box input:focus{outline:none}
+/* error states (Ant error palette) */
+.err,.auth-msg:not(.ok):not(:empty){color:var(--ant-error)}
+.danger{color:var(--ant-error)!important}
+/* skeleton loading (Ant Skeleton) */
+.skel{display:grid;gap:12px;width:100%;margin-top:24px}
+.skel i{display:block;height:72px;border-radius:var(--ant-radius-card);background:linear-gradient(90deg,rgba(0,0,0,.06) 25%,rgba(0,0,0,.15) 37%,rgba(0,0,0,.06) 63%);background-size:400% 100%;animation:skel 1.4s ease infinite}
+@keyframes skel{0%{background-position:100% 50%}100%{background-position:0 50%}}
+/* toast = Ant message */
+.toast{background:#fff;color:rgba(0,0,0,.88);box-shadow:var(--ant-shadow-2);border-radius:var(--ant-radius);padding:9px 14px;display:flex;gap:8px;align-items:center;top:20px;bottom:auto;animation:toast-in var(--ant-slow) var(--ant-ease-out-back) both}
+.toast::before{content:"✓";width:16px;height:16px;border-radius:50%;background:var(--ant-primary);color:#fff;font-size:10px;display:grid;place-items:center;flex:none}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.skel i{animation:none}}
 </style>
 </head>
 <body>
@@ -230,34 +363,45 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-l
 const SB_URL='https://ctiwgbsvsuceqcvwhdmv.supabase.co';
 const SB_KEY='sb_publishable_GXY8bYXlaconML1lJKxovQ_I7O9trEd';
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
-const P={'arrow-left':'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>','arrow-right':'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>','chevron-right':'<path d="m9 18 6-6-6-6"/>','plus':'<path d="M5 12h14"/><path d="M12 5v14"/>','x':'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>','check':'<path d="M20 6 9 17l-5-5"/>','clock':'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>','sparkles':'<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>','shuffle':'<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-7.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>'};
+const P={'arrow-left':'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>','arrow-right':'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>','chevron-right':'<path d="m9 18 6-6-6-6"/>','plus':'<path d="M5 12h14"/><path d="M12 5v14"/>','x':'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>','check':'<path d="M20 6 9 17l-5-5"/>','clock':'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>','sparkles':'<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>','shuffle':'<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-7.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>','heart':'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>','play':'<polygon points="6 3 20 12 6 21 6 3"/>','pause':'<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>','share':'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/>'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
-const CATS=[['vegetables','🥬','Vegetables'],['dairy_eggs','🥛','Dairy & Eggs'],['proteins','🍗','Proteins'],['grains_staples','🍚','Grains & Staples']];
+const CATS=[['vegetables','🥬','Fruit & veg'],['dairy_eggs','🥛','Dairy & eggs'],['proteins','🍗','Proteins'],['grains_staples','🍚','Grains & staples'],['pantry','🫙','Pantry & sauces']];
+const NONVEG=new Set(['chicken','fish','beef','pork','lamb','prawns','bacon','sausage','ham','tuna','turkey','fish-sauce']);
+const EGGY=new Set(['eggs','mayonnaise']);
+const DIETS=[['veg','🥦','Vegetarian','No meat, fish or eggs'],['egg','🥚','Eggetarian','Vegetarian plus eggs'],['nonveg','🍗','Non-vegetarian','Everything']];
+const STARTER=['onion','tomato','potato','garlic','ginger','eggs','paneer','chicken','rice','atta','pasta','bread','curd','milk','spinach','capsicum'];
+const DAYS=['MON','TUE','WED','THU','FRI','SAT','SUN'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 const root=$('#screen');
-let MOODS=[],ING=[],DISHES=[],IB={},DB={},MB={},dataLoaded=false,installEvt=null;
-const S={screen:'boot',user:null,kitchen:[],draft:[],hint:'',saveErr:'',saving:false,session:null,showHidden:false,showSkipped:false,pick:null,authMode:'in',authMsg:'',authOk:false,authBusy:false,bootErr:false};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const anonId=(()=>{let a=store.get('pu_anon',null);if(!a){a='g-'+Math.random().toString(36).slice(2,12);store.set('pu_anon',a)}return a})();
+let MOODS=[],ING=[],DISHES=[],IB={},DB={},MB={},ALIAS={},dataLoaded=false,installEvt=null;
+const S={screen:'boot',user:null,guest:false,prefs:{},kitchen:[],draft:[],hint:'',saveErr:'',saving:false,session:null,showHidden:false,showSkipped:false,pick:null,authMode:'in',authMsg:'',authOk:false,authBusy:false,bootErr:false,cuisine:'all',recipe:null,ret:'home',cook:null,ob:null,ud:{},plan:null,aiBusy:false,aiMsg:''};
 
+// ---------- data ----------
 async function loadData(){
   const [m,i,d,di]=await Promise.all([
     sb.from('moods').select('id,name,emoji,descriptor').order('sort_order'),
-    sb.from('ingredients').select('id,name,category').order('sort_order'),
-    sb.from('dishes').select('id,mood_id,name,emoji').order('sort_order'),
+    sb.from('ingredients').select('id,name,category,aliases').order('sort_order'),
+    sb.from('dishes').select('id,mood_id,name,emoji,cuisine,time_min,steps,tags').order('sort_order'),
     sb.from('dish_ingredients').select('dish_id,ingredient_id')]);
   const err=m.error||i.error||d.error||di.error;if(err)throw err;
-  MOODS=m.data;ING=i.data;IB={};ING.forEach(x=>IB[x.id]=x);
+  MOODS=m.data;ING=i.data;IB={};ALIAS={};
+  ING.forEach(x=>{IB[x.id]=x;ALIAS[x.name.toLowerCase()]=x.id;ALIAS[x.id.replace(/-/g,' ')]=x.id;(x.aliases||[]).forEach(a=>ALIAS[a.toLowerCase()]=x.id)});
   const ord={};ING.forEach((x,n)=>ord[x.id]=n);
   const by={};di.data.forEach(r=>(by[r.dish_id]=by[r.dish_id]||[]).push(r.ingredient_id));
-  DISHES=d.data.map(x=>({id:x.id,moodId:x.mood_id,name:x.name,emoji:x.emoji,ings:(by[x.id]||[]).sort((a,b)=>ord[a]-ord[b])}));
+  DISHES=d.data.map(x=>{const ings=(by[x.id]||[]).sort((a,b)=>ord[a]-ord[b]);return{id:x.id,moodId:x.mood_id,name:x.name,emoji:x.emoji,cuisine:x.cuisine||'',time:x.time_min,steps:x.steps||[],tags:x.tags||[],ings,diet:ings.some(z=>NONVEG.has(z))?'nonveg':ings.some(z=>EGGY.has(z))?'egg':'veg'}});
   DB={};DISHES.forEach(x=>DB[x.id]=x);MB={};MOODS.forEach(x=>MB[x.id]=x);dataLoaded=true;
 }
 async function loadKitchen(){
+  if(S.guest){S.kitchen=store.get('pu_guest_kitchen',[]).filter(k=>!k.ingredientId||IB[k.ingredientId]);return}
   const {data,error}=await sb.from('kitchen_items').select('id,ingredient_id,custom_name').order('created_at');
   if(error)throw error;
   S.kitchen=data.map(r=>({id:r.id,ingredientId:r.ingredient_id,customName:r.custom_name}));
 }
 async function saveKitchen(next){
+  if(S.guest){S.kitchen=next.map(k=>({...k,id:k.id.startsWith('new-')?'g'+k.id.slice(3):k.id}));store.set('pu_guest_kitchen',S.kitchen);return}
   const keep=new Set(next.map(k=>k.id));
   const del=S.kitchen.filter(k=>!keep.has(k.id)).map(k=>k.id);
   const ins=next.filter(k=>k.id.startsWith('new-')).map(k=>k.ingredientId?{ingredient_id:k.ingredientId}:{custom_name:k.customName});
@@ -265,18 +409,51 @@ async function saveKitchen(next){
   if(ins.length){const {error}=await sb.from('kitchen_items').insert(ins);if(error)throw error}
   await loadKitchen();
 }
+async function loadUD(){
+  S.ud={};if(S.guest)return;
+  const {data}=await sb.from('user_dishes').select('dish_id,dish_name,favorite,cooked_count,last_cooked,rating');
+  (data||[]).forEach(r=>S.ud[r.dish_id]=r);
+}
+async function setUD(dishId,name,patch){
+  if(S.guest){needAccount('save favourites and ratings');return false}
+  const cur=S.ud[dishId]||{dish_id:dishId,dish_name:name,favorite:false,cooked_count:0,last_cooked:null,rating:null};
+  const row={...cur,...patch,dish_id:dishId,dish_name:name,updated_at:new Date().toISOString()};
+  S.ud[dishId]=row;
+  const {error}=await sb.from('user_dishes').upsert(row);
+  if(error){toast("Couldn't save that. Try again.");return false}
+  return true;
+}
+function log(name,dish,meta){try{sb.rpc('log_event',{p_name:name,p_dish:dish||null,p_anon:S.user?null:anonId,p_meta:meta||null}).then(()=>{},()=>{})}catch(e){}}
+window.addEventListener('error',e=>log('error',null,{m:String(e.message||'').slice(0,200),s:String(e.filename||'').slice(-60),l:e.lineno}));
+window.addEventListener('unhandledrejection',e=>log('error',null,{m:String(e.reason&&e.reason.message||e.reason||'').slice(0,200)}));
+
+// ---------- prefs ----------
+const prefs=()=>S.prefs;
+function loadPrefs(){
+  const m=S.user&&S.user.user_metadata||{};
+  S.prefs=S.guest?store.get('pu_guest_prefs',{}):{diet:m.diet,goal:m.goal,onboarded:m.onboarded};
+}
+async function savePrefs(p){
+  S.prefs={...S.prefs,...p};
+  if(S.guest){store.set('pu_guest_prefs',S.prefs);return}
+  const {data}=await sb.auth.updateUser({data:p});if(data&&data.user)S.user=data.user;
+}
+
+// ---------- helpers ----------
 const uid=()=>'new-'+Math.random().toString(36).slice(2,10);
 const has=(list,iid)=>list.some(k=>k.ingredientId===iid);
-const kname=k=>k.ingredientId?IB[k.ingredientId].name:k.customName;
+const kname=k=>k.ingredientId?(IB[k.ingredientId]||{}).name||k.ingredientId:k.customName;
 function resolve(raw){
   const t=raw.trim().toLowerCase().replace(/\s+/g,' ');if(!t)return null;
-  for(const c of [t,t.replace(/es$/,''),t.replace(/s$/,''),t.replace(/ies$/,'y')]){const hit=ING.find(i=>i.name.toLowerCase()===c);if(hit)return hit.id}
-  const al={egg:'eggs',dahi:'curd',yogurt:'curd',yoghurt:'curd','bell pepper':'capsicum',chapati:'roti',chapatti:'roti','kidney beans':'rajma','cottage cheese':'paneer',palak:'spinach',aloo:'potato',pyaz:'onion',tamatar:'tomato',matar:'peas','green peas':'peas',scallion:'spring-onion',scallions:'spring-onion'};
-  return al[t]||null;
+  for(const c of [t,t.replace(/ies$/,'y'),t.replace(/es$/,''),t.replace(/s$/,'')])if(ALIAS[c])return ALIAS[c];
+  return null;
 }
-function match(d,list){const have=d.ings.filter(i=>has(list,i));return{have:have.length,total:d.ings.length,ratio:d.ings.length?have.length/d.ings.length:0,missing:d.ings.filter(i=>!has(list,i)).map(i=>IB[i].name.toLowerCase())}}
+const dietOk=d=>{const p=prefs().diet||'nonveg';return p==='nonveg'||(p==='egg'&&d.diet!=='nonveg')||(p==='veg'&&d.diet==='veg')};
+const inMood=(d,m)=>d.moodId===m||d.tags.includes(m);
+function match(d,list){const have=d.ings.filter(i=>has(list,i));return{have:have.length,total:d.ings.length,ratio:d.ings.length?have.length/d.ings.length:0,missing:d.ings.filter(i=>!has(list,i)).map(i=>(IB[i]||{name:i}).name.toLowerCase())}}
+function pool(moodId){return DISHES.filter(d=>inMood(d,moodId)&&dietOk(d))}
 function lineup(moodId){
-  const ds=DISHES.filter(d=>d.moodId===moodId).map((d,i)=>({d,m:match(d,S.kitchen),i}));
+  const ds=pool(moodId).filter(d=>S.cuisine==='all'||d.cuisine===S.cuisine).map((d,i)=>({d,m:match(d,S.kitchen),i}));
   if(!S.kitchen.length)return{visible:ds,hidden:[]};
   ds.sort((a,b)=>b.m.ratio-a.m.ratio||b.m.have-a.m.have||a.i-b.i);
   return{visible:ds.filter(x=>x.m.ratio>=.5),hidden:ds.filter(x=>x.m.ratio<.5)};
@@ -288,92 +465,163 @@ const firstName=()=>{const m=S.user&&S.user.user_metadata||{};return String(m.fu
 const dishFor=r=>r.dishId?DB[r.dishId]:null;
 const nameFor=r=>r.customName??dishFor(r)?.name??'';
 function addRow(dishId,customName){S.session.rows.push({id:uid(),dishId,customName,position:S.session.rows.length,decision:null})}
+function rebuildRows(){const custom=S.session.rows.filter(r=>!r.dishId);S.session.rows=[];const L=lineup(S.session.moodId);(S.showHidden?[...L.visible,...L.hidden]:L.visible).forEach(x=>addRow(x.d.id,null));custom.forEach(r=>{r.position=S.session.rows.length;S.session.rows.push(r)})}
 function badge(r,verbose){const d=dishFor(r);if(!d)return'<span class="badge yours">Yours</span>';if(!S.kitchen.length)return'';const m=match(d,S.kitchen);return`<span class="badge ${m.ratio===1?'full':'partial'}">${verbose?`You have ${m.have} of ${m.total}`:`${m.have}/${m.total}${m.ratio===1?' ✓':''}`}</span>`}
-function ingChips(r,onlyOwned){const d=dishFor(r);if(!d)return'<span class="custom-note">A little something of your own.</span>';return`<div class="chips">${d.ings.filter(i=>!onlyOwned||has(S.kitchen,i)).map(i=>{const o=has(S.kitchen,i);return`<span class="ingredient ${o?'owned':'missing'}">${esc(IB[i].name)}${o?' ✓':''}</span>`}).join('')}</div>`}
+function ingChips(d,onlyOwned){if(!d)return'<span class="custom-note">A little something of your own.</span>';return`<div class="chips">${d.ings.filter(i=>!onlyOwned||has(S.kitchen,i)).map(i=>{const o=has(S.kitchen,i);return`<span class="ingredient ${o?'owned':'missing'}">${esc((IB[i]||{name:i}).name)}${o?' ✓':''}</span>`}).join('')}</div>`}
 const back=(title,act)=>`<header class="screen-header"><button class="icon-button" aria-label="Back" data-act="${act}">${ic('arrow-left')}</button><span>${title}</span><span class="header-spacer"></span></header>`;
 const moodChip=()=>{const m=MB[S.session.moodId];return`<span class="mood-chip ${esc(m.id)}">${esc(m.emoji)} ${esc(m.name)}</span>`};
+const yt=name=>'https://www.youtube.com/results?search_query='+encodeURIComponent(name+' recipe');
+const mins=t=>t?(t>=60?`${Math.floor(t/60)} h${t%60?' '+t%60+' min':''}`:`${t} min`):'';
 const GLOGO='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 const COPY='<p class="copyright">© 2026 Ravi Kant Bhagat · Firstbeam Labs.<br>All rights reserved. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>';
 const TERMS_V=1;
+const LEGAL=`<a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms</a>`;
 const hasConsent=u=>{const m=u&&u.user_metadata||{};return m.adult===true&&Number(m.terms_v)>=TERMS_V};
 const dock=h=>`<div class="dock">${h}</div>`;
+let toastT;function toast(msg){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;document.querySelectorAll('.toast').forEach(x=>x.remove());document.body.appendChild(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),2600)}
+function needAccount(what){toast(`Create a free account to ${what}.`)}
+function parseTimer(s){const h=s.match(/(\d+(?:\.\d+)?|½|1½)\s*(?:to\s*\d+\s*)?hours?/i);if(h){const v=h[1]==='½'?.5:h[1]==='1½'?1.5:parseFloat(h[1]);return Math.round(v*60)}const m=s.match(/(\d+)\s*(?:to\s*(\d+)\s*)?(?:minutes?|mins?)\b/i);return m?parseInt(m[2]||m[1],10):0}
 
+// ---------- views ----------
 const V={
-boot:()=>`<div class="burst-emoji">🍽️</div><p class="muted-text">${S.bootErr?"Couldn't load dishes. Check your connection.":'Setting the table…'}</p>${S.bootErr?'<button class="text-button" data-act="retry">Retry</button>':''}`,
+boot:()=>S.bootErr?`<div class="burst-emoji">🍽️</div><p class="muted-text">Couldn't load dishes. Check your connection.</p><button class="text-button" data-act="retry">Retry</button>`:`<div class="brand"><span class="brand-icon">🍽️</span> PlateUp</div><div class="skel"><i></i><i></i><i></i><i></i></div>`,
 auth:()=>`<div class="brand"><span class="brand-icon">🍽️</span> PlateUp</div>
-<div class="home-intro"><div class="eyebrow">LESS THINKING. MORE EATING.</div><h1>What's for<br>dinner tonight<span class="teal-text">?</span></h1><p>${S.authMode==='up'?'Create an account to save your kitchen.':'Sign in to save your kitchen.'}</p></div>
+<div class="home-intro"><div class="eyebrow">LESS THINKING. MORE EATING.</div><h1>What's for<br>dinner tonight<span class="teal-text">?</span></h1><p>${S.authMode==='up'?'Create an account to save your kitchen, favourites and plans.':'Tell us what you have. We will tell you what to cook, step by step.'}</p></div>
 <form class="auth-card" id="authf" novalidate>
 <button type="button" class="google-btn" data-act="google" ${S.authBusy?'disabled':''}>${GLOGO} Continue with Google</button>
-<p class="legal">By continuing, you confirm you're 18 or older and agree to our <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms</a>.</p>
+<p class="legal">By continuing, you confirm you're 18 or older and agree to our ${LEGAL}.</p>
 <div class="or">or use email</div>
 ${S.authMode==='up'?'<label>Name<input id="aname" type="text" autocomplete="name" maxlength="60" required></label>':''}
 <label>Email<input id="aemail" type="email" autocomplete="email" required></label>
 <label>Password<input id="apass" type="password" autocomplete="${S.authMode==='up'?'new-password':'current-password'}" minlength="6" required></label>
-${S.authMode==='up'?`<label class="check"><input id="aadult" type="checkbox"> <span>I'm 18 or older and I agree to the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms</a>.</span></label>`:''}
+${S.authMode==='up'?`<label class="check"><input id="aadult" type="checkbox"> <span>I'm 18 or older and I agree to the ${LEGAL}.</span></label>`:''}
 <p class="auth-msg${S.authOk?' ok':''}" role="alert">${esc(S.authMsg)}</p>
 <button class="primary-button" ${S.authBusy?'disabled':''}>${S.authBusy?(S.authMode==='up'?'Creating account…':'Signing in…'):(S.authMode==='up'?'Create account':'Sign in')} ${ic('arrow-right')}</button>
 <button type="button" class="text-button" data-act="authmode">${S.authMode==='up'?'Already have an account? Sign in':'New here? Create an account'}</button>
 </form>
-<div class="home-footer">${ic('sparkles')}<span>A good dinner starts with what you have.</span></div>${COPY}`,
+<div class="or" style="margin:18px 0 12px">or</div>
+<button class="guest-btn" data-act="guest">👀 Just look around first</button>
+<p class="legal" style="margin-top:8px">Browsing as a guest also means you're 18+ and accept our ${LEGAL}.</p>
+${COPY}`,
 consent:()=>`<div class="brand"><span class="brand-icon">🍽️</span> PlateUp</div>
 <div class="home-intro"><div class="eyebrow">ONE QUICK THING</div><h1>Before you<br>start cooking<span class="teal-text">.</span></h1><p>PlateUp is for adults. Please confirm and accept our policies to continue.</p></div>
-<div class="auth-card"><label class="check"><input id="cadult" type="checkbox"> <span>I'm 18 or older and I agree to the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms</a>.</span></label>
+<div class="auth-card"><label class="check"><input id="cadult" type="checkbox"> <span>I'm 18 or older and I agree to the ${LEGAL}.</span></label>
 <p class="auth-msg" role="alert">${esc(S.authMsg)}</p>
 <button class="primary-button" data-act="accept" ${S.authBusy?'disabled':''}>${S.authBusy?'Saving…':'Continue'} ${ic('arrow-right')}</button>
 <button class="text-button" data-act="signout">Not now, sign out</button></div>${COPY}`,
-deleteacct:()=>`${back('Delete account','home')}<div class="page-heading"><h1>Delete your<br>account?</h1><p>This permanently deletes your PlateUp account, your saved kitchen and your usage details. It can't be undone.</p></div>
-<div class="auth-card"><p class="auth-msg" role="alert">${esc(S.authMsg)}</p>
-<button class="primary-button" style="background:oklch(0.5 0.15 25)" data-act="delgo" ${S.authBusy?'disabled':''}>${S.authBusy?'Deleting…':'Yes, delete my account'}</button>
-<button class="text-button" data-act="home">Keep my account</button></div>`,
-home:()=>{const k=S.kitchen;return`<div class="brand"><span class="brand-icon">🍽️</span> PlateUp <button class="signout" data-act="signout">Sign out</button></div>
-<div class="home-intro"><div class="eyebrow">${firstName()?esc('HI '+firstName().toUpperCase()+' · '):''}LESS THINKING. MORE EATING.</div><h1>What's for<br>dinner tonight<span class="teal-text">?</span></h1><p>Pick a mood. We'll match it<br> to your kitchen.</p></div>
-<button class="kitchen-card" data-act="edit"><div class="kitchen-card-heading"><span><span class="kitchen-emoji">🧊</span> ${k.length?`Your kitchen · ${k.length} item${k.length===1?'':'s'}`:'Your kitchen is empty'}</span><span class="edit-link">${k.length?'Edit':ic('plus')}</span></div>${k.length?`<div class="chips kitchen-preview">${k.slice(0,4).map(x=>`<span class="ingredient owned">${esc(kname(x))}</span>`).join('')}${k.length>4?`<span class="ingredient extra">+${k.length-4}</span>`:''}</div>`:`<p class="sample-note">Add what's in your kitchen for better matches</p><span class="ingredient owned">+ Add items</span>`}</button>
+onboard:()=>{const o=S.ob;const prog=`<div class="ob-progress">${[0,1,2].map(i=>`<i class="${i<=o.step?'on':''}"></i>`).join('')}</div>`;
+  if(o.step===0)return`${prog}<div class="page-heading"><div class="eyebrow">STEP 1 OF 3</div><h1>How do you eat?</h1><p>We'll only show dishes that fit.</p></div><div class="choice-list">${DIETS.map(([id,e,n,s])=>`<button class="choice ${o.diet===id?'on':''}" data-act="obdiet" data-id="${id}"><big>${e}</big><div><strong>${n}</strong><span>${s}</span></div></button>`).join('')}</div>`;
+  if(o.step===1)return`${prog}<div class="page-heading"><div class="eyebrow">STEP 2 OF 3</div><h1>What's your goal<br>right now?</h1><p>You can switch moods any time.</p></div><div class="choice-list">${MOODS.map(m=>`<button class="choice ${esc(m.id)} ${o.goal===m.id?'on':''}" data-act="obgoal" data-id="${esc(m.id)}"><big>${esc(m.emoji)}</big><div><strong>${esc(m.name)}</strong><span>${esc(m.descriptor)}</span></div></button>`).join('')}</div>${dock(`<button class="text-button" data-act="obback">Back</button>`)}`;
+  return`${prog}<div class="page-heading"><div class="eyebrow">STEP 3 OF 3</div><h1>What's in your<br>kitchen?</h1><p>Tap a few. You can add more later.</p></div><div class="chips">${STARTER.filter(i=>IB[i]&&(o.diet==='nonveg'||!NONVEG.has(i))&&!(o.diet==='veg'&&EGGY.has(i))).map(i=>{const on=has(S.draft,i);return`<button class="ingredient toggle ${on?'owned':'off'}" aria-pressed="${on}" data-act="toggle" data-id="${esc(i)}">${on?'✓ ':''}${esc(IB[i].name)}</button>`}).join('')}</div>
+  ${dock(`<button class="primary-button" data-act="obdone" ${S.saving?'disabled':''}>${S.saving?'Saving…':`Show me dinners ${ic('arrow-right')}`}</button><button class="text-button" data-act="obback">Back</button>`)}`},
+home:()=>{const k=S.kitchen,dl=DIETS.find(x=>x[0]===(prefs().diet||'nonveg'));return`<div class="brand"><span class="brand-icon">🍽️</span> PlateUp <button class="diet-pill" data-act="prefs" aria-label="Change diet and goal">${dl[1]} ${dl[2].split('-')[0]}</button>${S.guest?'<button class="signout" data-act="signin">Sign in</button>':'<button class="signout" data-act="signout">Sign out</button>'}</div>
+<div class="home-intro"><div class="eyebrow">${firstName()?esc('HI '+firstName().toUpperCase()+' · '):''}LESS THINKING. MORE EATING.</div><h1>What's for<br>dinner tonight<span class="teal-text">?</span></h1><p>Pick a mood. We'll match it to your kitchen.</p></div>
+${S.guest?`<div class="guest-banner">👀 <span>You're browsing as a guest. Your kitchen is saved on this device only.</span><button data-act="signin">Sign up</button></div>`:''}
+<button class="kitchen-card" data-act="edit" style="margin-top:${S.guest?14:0}px"><div class="kitchen-card-heading"><span><span class="kitchen-emoji">🧊</span> ${k.length?`Your kitchen · ${k.length} item${k.length===1?'':'s'}`:'Your kitchen is empty'}</span><span class="edit-link">${k.length?'Edit':ic('plus')}</span></div>${k.length?`<div class="chips kitchen-preview">${k.slice(0,4).map(x=>`<span class="ingredient owned">${esc(kname(x))}</span>`).join('')}${k.length>4?`<span class="ingredient extra">+${k.length-4}</span>`:''}</div>`:`<p class="sample-note">Add what's in your kitchen for better matches</p><span class="ingredient owned">+ Add items</span>`}</button>
+<div class="quick-links"><button class="quick-link" data-act="planner"><strong>🛒 Plan my shopping</strong><span>A week or a month, for your goal</span></button><button class="quick-link" data-act="favs"><strong>♥ Favourites</strong><span>${Object.values(S.ud).filter(r=>r.favorite).length} saved · ${Object.values(S.ud).reduce((a,r)=>a+(r.cooked_count||0),0)} cooked</span></button></div>
 <div class="section-label"><h2>What are you in the mood for?</h2></div>
-<div class="mood-list">${MOODS.map(m=>`<button class="mood-card ${esc(m.id)}" data-act="mood" data-id="${esc(m.id)}"><span class="mood-art">${esc(m.emoji)}</span><span class="mood-copy"><strong>${esc(m.name)}</strong><span>${esc(m.descriptor)}</span></span>${ic('chevron-right')}</button>`).join('')}</div>
+<div class="mood-list">${MOODS.map(m=>`<button class="mood-card ${esc(m.id)}" data-act="mood" data-id="${esc(m.id)}"><span class="mood-art">${esc(m.emoji)}</span><span class="mood-copy"><strong>${esc(m.name)}</strong><span>${esc(m.descriptor)} · ${pool(m.id).length} dishes</span></span>${ic('chevron-right')}</button>`).join('')}</div>
 ${installEvt?'<button class="install" data-act="install">📲 Install PlateUp on this phone</button>':''}
-<div class="home-footer">${ic('sparkles')}<span>A good dinner starts with what you have.</span></div><div class="home-bottom"><span>YOUR KITCHEN. YOUR CALL.</span><span>✦</span></div>${COPY}<p class="legal"><button class="text-button danger" style="margin:0 auto;font-size:11px" data-act="delask">Delete my account</button></p>`},
-kitchen:()=>`${back('My Kitchen','home')}<div class="page-heading"><h1>Good things<br>in your kitchen.</h1><p>Add what you bought this week.<br>We'll remember it.</p></div>
-<div class="input-box"><textarea id="addin" aria-label="Type an ingredient or paste your grocery list" placeholder="Type an ingredient or paste your grocery list"></textarea><button class="add-button" aria-label="Add ingredients" data-act="addings">${ic('plus')}</button></div>${S.hint?`<p class="hint" role="status">${esc(S.hint)}</p>`:''}
+<div class="home-footer">${ic('sparkles')}<span>A good dinner starts with what you have.</span></div><div class="home-bottom"><span>YOUR KITCHEN. YOUR CALL.</span><span>✦</span></div>${COPY}${S.guest?'':'<p class="legal"><button class="text-button danger" style="margin:0 auto;font-size:12px" data-act="delask">Delete my account</button></p>'}`},
+kitchen:()=>`${back('My Kitchen','home')}<div class="page-heading"><h1>Good things<br>in your kitchen.</h1><p>Add what you bought this week, or paste your grocery list.</p></div>
+<div class="input-box"><textarea id="addin" aria-label="Type an ingredient or paste your grocery list" placeholder="e.g. 1 kg potatoes, paneer, aubergine, courgette…"></textarea><button class="add-button" aria-label="Add ingredients" data-act="addings">${ic('plus')}</button></div>${S.hint?`<p class="hint" role="status">${esc(S.hint)}</p>`:''}
 <div class="selected-heading"><h2>Selected <span>· ${S.draft.length} item${S.draft.length===1?'':'s'}</span></h2></div>
 <div class="chips selected-chips">${S.draft.map(k=>`<button class="ingredient owned removable" data-act="rm" data-id="${esc(k.id)}" aria-label="Remove ${esc(kname(k))}">${esc(kname(k))}${ic('x')}</button>`).join('')}${S.draft.length?'':'<p class="muted-text">Your kitchen is a fresh slate. Add a few favourites below.</p>'}</div>
 ${CATS.map(([c,e,n])=>`<section class="category"><h2>${e} ${n}</h2><div class="chips">${ING.filter(i=>i.category===c).map(i=>{const on=has(S.draft,i.id);return`<button class="ingredient toggle ${on?'owned':'off'}" aria-pressed="${on}" data-act="toggle" data-id="${esc(i.id)}">${on?'✓ ':''}${esc(i.name)}</button>`}).join('')}</div></section>`).join('')}
-<p class="pantry-note">Salt, oil, sugar and everyday spices are always assumed, along with green chilli, coriander, lemon, curry leaves, mustard seeds, chilli flakes and dried herbs.</p>
+<p class="pantry-note">Always assumed: salt, pepper, oil, sugar, vinegar, everyday spices, dried herbs, stock cubes, green chilli, coriander, curry leaves, mustard seeds and chilli flakes.</p>
 <button class="clear-button" data-act="clear">Clear kitchen</button>
 ${dock(`${S.saveErr?`<p class="err" role="alert">${esc(S.saveErr)}</p>`:''}<button class="primary-button" data-act="save" ${S.saving?'disabled':''}>${S.saving?'Saving…':`Save kitchen ${ic('check')}`}</button>`)}`,
-matches:()=>{const L=lineup(S.session.moodId),hid=new Set(L.hidden.map(x=>x.d.id)),n=rows().length;return`${back('Your Matches','home')}<div class="page-heading">${moodChip()}<h1>Here's what<br>you can make<span class="teal-text">.</span></h1><p>${n} ${S.kitchen.length?`dish${n===1?'':'es'}, sorted by what's in your kitchen`:`dish${n===1?'':'es'}. Add your kitchen to sort them by what you have.`}</p></div>
-<p class="allergy">⚠️ <span>Suggestions are ideas only. Always check every ingredient for allergies and dietary needs before you cook.</span></p>
-<div class="match-list" style="margin-top:12px">${rows().map(r=>{const d=dishFor(r),m=d?match(d,S.kitchen):null;return`<div class="dish-row"><span class="dish-emoji">${esc(d?.emoji??'🍽️')}</span><div class="dish-copy"><h3>${esc(nameFor(r))}</h3><p>${!d?'Added by you':!S.kitchen.length?'Add your kitchen for better matches':m.missing.length?esc('Missing: '+m.missing.join(', ')):'All ingredients in kitchen'}</p></div>${badge(r)}</div>`}).join('')}</div>
-${!L.visible.length?'<div class="empty-card">Nothing here is at least half in your kitchen. Show the hidden dishes, add your own, or update your kitchen.</div>':''}
+matches:()=>{const L=lineup(S.session.moodId),n=rows().length,cu=[...new Set(pool(S.session.moodId).map(d=>d.cuisine))].sort((a,b)=>pool(S.session.moodId).filter(d=>d.cuisine===b).length-pool(S.session.moodId).filter(d=>d.cuisine===a).length).slice(0,14);return`${back('Your Matches','home')}<div class="page-heading">${moodChip()}<h1>Here's what<br>you can make<span class="teal-text">.</span></h1><p>${n} ${S.kitchen.length?`dish${n===1?'':'es'}, best matches first. Tap one for the recipe.`:`dish${n===1?'':'es'}. Add your kitchen to sort them by what you have.`}</p></div>
+<div class="chip-row" role="group" aria-label="Cuisine">${['all',...cu].map(c=>`<button class="fchip ${S.cuisine===c?'on':''}" data-act="cuisine" data-id="${esc(c)}">${c==='all'?'All cuisines':esc(c)}</button>`).join('')}</div>
+<div class="match-list">${rows().map(r=>{const d=dishFor(r),m=d?match(d,S.kitchen):null;return`<button class="dish-row" data-act="recipe" data-id="${esc(r.dishId||'')}" data-name="${esc(nameFor(r))}"><span class="dish-emoji">${esc(d?.emoji??'🍽️')}</span><div class="dish-copy"><h3>${esc(nameFor(r))}</h3><p>${!d?'Added by you':`<span class="meta">${esc(d.cuisine)}${d.time?' · '+mins(d.time):''}</span>${S.kitchen.length?' · '+(m.missing.length?esc('Missing: '+m.missing.slice(0,3).join(', ')+(m.missing.length>3?'…':'')):'All in your kitchen'):''}`}</p></div>${badge(r)}</button>`}).join('')}</div>
+${!L.visible.length?'<div class="empty-card">Nothing here is at least half in your kitchen. Show the hidden dishes, try another cuisine, or let the AI chef invent something below.</div>':''}
 ${L.hidden.length?`<button class="hidden-toggle" data-act="hidden">${L.hidden.length} dish${L.hidden.length===1?'':'es'} ${S.showHidden?'shown':'hidden (you have less than half)'} <strong>· ${S.showHidden?'Hide':'Show'}</strong></button>`:''}
+<div class="ai-card"><p><strong>✨ Nothing feels right?</strong> Our AI chef can invent a dinner from exactly what's in your kitchen.</p>${S.aiMsg?`<p class="err" role="alert">${esc(S.aiMsg)}</p>`:''}<button class="primary-button" data-act="ai" ${S.aiBusy?'disabled':''}>${S.aiBusy?'Cooking up an idea…':'✨ Make me something'}</button></div>
 <div class="add-dish-section"><h2>Have something else in mind?</h2><div class="input-box single"><input id="ownin" maxlength="60" aria-label="Add your own dish" placeholder="Add your own dish"><button class="add-button" aria-label="Add dish" data-act="own">${ic('plus')}</button></div><p class="muted-text">Your favourites deserve a spot, too.</p></div>
 ${dock(`<button class="primary-button" data-act="start" ${n?'':'disabled'}>Start swiping ${ic('arrow-right')}</button>`)}`},
+recipe:()=>{const r=S.recipe,d=r.dish,ud=S.ud[r.id]||{},m=d?match(d,S.kitchen):null;
+  const steps=d?d.steps:r.ai?r.ai.steps:[];
+  return`${back(r.ai?'AI recipe':'Recipe',S.ret)}<div class="recipe-hero">${r.ai?'<span class="ai-label">✨ MADE BY AI · CHECK BEFORE COOKING</span>':''}<div class="pick-emoji">${esc(r.emoji)}</div><h1>${esc(r.name)}</h1>
+<div class="recipe-meta">${r.cuisine?`<span>${esc(r.cuisine)}</span>`:''}${r.time?`<span>⏱ ${mins(r.time)}</span>`:''}${d&&S.kitchen.length?`<span>You have ${m.have} of ${m.total}</span>`:''}${ud.cooked_count?`<span>Cooked ${ud.cooked_count}×</span>`:''}</div></div>
+${d?`<section class="rsec"><h2>Ingredients</h2>${ingChips(d)}<p class="pantry-short">Plus everyday pantry basics.</p>${m.missing.length?`<p class="grab-note">📝 <span><strong>Grab:</strong> ${esc(m.missing.join(', '))}</span></p>`:''}</section>`:r.ai?`<section class="rsec"><h2>Ingredients</h2><div class="chips">${r.ai.uses.map(x=>`<span class="ingredient owned">${esc(x)} ✓</span>`).join('')}${r.ai.also_need.map(x=>`<span class="ingredient missing">${esc(x)}</span>`).join('')}</div><p class="pantry-short">Plus everyday pantry basics.</p></section>`:''}
+<p class="allergy">⚠️ <span>Always check every ingredient for allergies and dietary needs before you cook.</span></p>
+${steps.length?`<section class="rsec"><h2>Steps</h2><ol class="steps">${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></section>`:`<div class="empty-state"><big>🎬</big>We don't have written steps for this one yet. Watch a video to cook it.</div>`}
+<div class="row-btns"><a class="sec-button yt" href="${yt(r.name)}" target="_blank" rel="noopener" data-act="video">${ic('play')} Watch on YouTube</a><button class="sec-button ${ud.favorite?'on':''}" data-act="fav">${ic('heart')} ${ud.favorite?'Saved':'Save'}</button></div>
+<a class="report" href="mailto:ravikantbhagat997@gmail.com?subject=${encodeURIComponent('PlateUp: problem with '+r.name)}&body=${encodeURIComponent('Recipe: '+r.name+' ('+(r.id||'custom')+')\nWhat is wrong:\n')}" data-act="report">Report a problem with this recipe</a>
+${dock(steps.length?`<button class="primary-button" data-act="cookstart">👩‍🍳 Start cooking</button>`:`<a class="primary-button" href="${yt(r.name)}" target="_blank" rel="noopener" style="text-decoration:none">${ic('play')} Find a video</a>`)}`},
+cook:()=>{const c=S.cook,r=S.recipe,steps=r.dish?r.dish.steps:r.ai.steps;
+  if(c.done)return`<div class="summary-brand">🍽️ PlateUp</div><div class="celebration"><div class="burst-emoji">${esc(r.emoji)}</div><h1>You cooked it!</h1><p>How did ${esc(r.name)} turn out?</p></div><div class="rate"><button data-act="rate" data-v="1" class="${c.rating===1?'on':''}" aria-label="Loved it">😋</button><button data-act="rate" data-v="-1" class="${c.rating===-1?'on':''}" aria-label="Not great">😕</button></div><p class="muted-text" style="text-align:center">Your rating helps us pick better dinners for you.</p>${dock(`<button class="primary-button" data-act="cookfinish">Done ${ic('check')}</button>`)}`;
+  const s=steps[c.i],t=parseTimer(s),left=c.timer?Math.max(0,Math.ceil((c.timer.end-Date.now())/1000)):null;
+  return`<header class="screen-header"><button class="icon-button" aria-label="Leave cook mode" data-act="cookexit">${ic('x')}</button><span>${esc(r.name)}</span><span class="header-spacer"></span></header>
+<div class="cook-step"><div class="eyebrow">STEP ${c.i+1} OF ${steps.length}</div><p>${esc(s)}</p>
+${c.timer?`<div class="timer ${left===0?'done':''}" role="timer" aria-live="polite"><span>⏱</span><b id="tleft">${left===0?'Time!':`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`}</b><button class="sec-button" style="min-height:40px;padding:0 14px" data-act="timerstop">${left===0?'OK':'Stop'}</button></div>`:t?`<button class="sec-button" data-act="timer" data-m="${t}">⏱ Start ${t} min timer</button>`:''}</div>
+<div class="cook-dots">${steps.map((_,i)=>`<i class="${i<=c.i?'on':''}"></i>`).join('')}</div>
+<div class="cook-nav" style="margin-top:18px"><button class="sec-button" data-act="cookprev" ${c.i===0?'disabled':''}>${ic('arrow-left')} Back</button><button class="primary-button" data-act="cooknext">${c.i===steps.length-1?`I'm done 🎉`:`Next step ${ic('arrow-right')}`}</button></div>
+<p class="deck-hint" style="margin-top:14px">Screen stays on while you cook.</p>`},
+favs:()=>{const list=Object.values(S.ud).filter(r=>r.favorite||r.cooked_count).sort((a,b)=>(b.favorite-a.favorite)||((b.cooked_count||0)-(a.cooked_count||0)));
+  return`${back('Favourites','home')}<div class="page-heading"><h1>Your go-to<br>dinners.</h1><p>Saved dishes and everything you've cooked.</p></div>
+  ${S.guest?`<div class="empty-state"><big>♥</big>Create a free account to save favourites and track what you've cooked.<br><br><button class="primary-button" data-act="signin">Create account</button></div>`:list.length?`<div class="match-list">${list.map(u=>{const d=DB[u.dish_id];return`<button class="dish-row" data-act="recipe" data-id="${esc(d?u.dish_id:'')}" data-name="${esc(u.dish_name||'')}"><span class="dish-emoji">${esc(d?.emoji??'🍽️')}</span><div class="dish-copy"><h3>${esc(d?.name||u.dish_name)}</h3><p>${u.favorite?'♥ Saved':''}${u.favorite&&u.cooked_count?' · ':''}${u.cooked_count?`Cooked ${u.cooked_count}×`:''}${u.rating===1?' · 😋':u.rating===-1?' · 😕':''}</p></div></button>`}).join('')}</div>`:`<div class="empty-state"><big>♥</big>Nothing saved yet. Tap <strong>Save</strong> on any recipe, or finish one in Cook mode.</div>`}`},
+planner:()=>{const p=S.planCfg;return`${back('Plan my shopping','home')}<div class="page-heading"><h1>Shop for<br>your goal.</h1><p>We'll plan dinners and build a shopping list. Items already in your kitchen are ticked off.</p></div>
+<section class="rsec"><h2>Your goal</h2><div class="chip-row" style="flex-wrap:wrap">${MOODS.map(m=>`<button class="fchip ${p.goal===m.id?'on':''}" data-act="plgoal" data-id="${esc(m.id)}">${esc(m.emoji)} ${esc(m.name)}</button>`).join('')}</div></section>
+<section class="rsec"><h2>How long?</h2><div class="seg"><button class="${p.len===7?'on':''}" data-act="pllen" data-v="7">1 week</button><button class="${p.len===28?'on':''}" data-act="pllen" data-v="28">1 month</button></div></section>
+<p class="muted-text" style="margin-top:14px">Diet: ${esc(DIETS.find(x=>x[0]===(prefs().diet||'nonveg'))[2])}. <button class="text-button" style="display:inline;min-height:0;padding:0" data-act="prefs">Change</button></p>
+${dock(`<button class="primary-button" data-act="plmake">Build my plan ${ic('arrow-right')}</button>`)}`},
+plan:()=>{const pl=S.plan,w=pl.week,ds=pl.days.slice(w*7,w*7+7),list=shopList(ds);
+  const groups=CATS.map(([c,e,n])=>[n,list.filter(x=>(IB[x.id]||{}).category===c)]).filter(g=>g[1].length);
+  const need=list.filter(x=>!x.have).length;
+  return`${back('Your plan','planner')}<div class="page-heading"><span class="mood-chip ${esc(pl.goal)}">${esc(MB[pl.goal].emoji)} ${esc(MB[pl.goal].name)}</span><h1>${pl.days.length===7?'Your week':'Your month'}<br>of dinners.</h1><p>${need} item${need===1?'':'s'} to buy${pl.days.length>7?' this week':''}. Tap a dish for its recipe.</p></div>
+${pl.days.length>7?`<div class="week-tabs">${[0,1,2,3].map(i=>`<button class="fchip ${w===i?'on':''}" data-act="plweek" data-v="${i}">Week ${i+1}</button>`).join('')}</div>`:''}
+<section class="summary-card"><div class="summary-title"><h2>${ic('clock')} Dinners</h2><button class="text-button" style="min-height:30px;padding:0" data-act="plmake">${ic('shuffle')} Reshuffle</button></div>${ds.map((d,i)=>`<div class="plan-day"><span class="d">${DAYS[i]}</span><button data-act="recipe" data-id="${esc(d.id)}" data-ret="plan"><span>${esc(d.emoji)}</span>${esc(d.name)}</button></div>`).join('')}</section>
+<section class="summary-card later-card"><div class="summary-title"><h2>🛒 Shopping list</h2><span class="count later-count">${need} to buy</span></div>
+${groups.map(([n,items])=>`<div class="shop-group"><h3>${esc(n.toUpperCase())}</h3>${items.map(x=>`<label class="shop-item ${x.have?'have':''}"><input type="checkbox" data-act="plcheck" data-id="${esc(x.id)}" ${x.have||pl.got[x.id]?'checked':''} ${x.have?'disabled':''}><span>${esc(x.name)}</span><small>${x.have?'in kitchen':`${x.n} dish${x.n===1?'':'es'}`}</small></label>`).join('')}</div>`).join('')}
+<p class="pantry-short" style="margin-top:12px">Pantry basics (oil, salt, spices) not listed.</p></section>
+${dock(`<button class="primary-button" data-act="plshare">${ic('share')} Share list (WhatsApp)</button><button class="text-button" data-act="plbought">✓ I bought the ticked items, add to my kitchen</button>`)}`},
 deck:()=>{const all=rows(),done=all.length-pending().length,p=pending().slice(0,3);return`<header class="deck-header"><button class="icon-button" aria-label="Close swipe deck" data-act="home">${ic('x')}</button><div class="progress-wrap"><span>${Math.min(done+1,all.length)} of ${all.length}</span><div class="progress"><div style="width:${all.length?done/all.length*100:0}%"></div></div></div>${moodChip()}</header>
 <div class="skip-caption">↑ Not for me</div>
-<div class="deck-stack" id="deck">${p.map((r,i)=>({r,i})).reverse().map(({r,i})=>{const d=dishFor(r),top=i===0;return`<div class="swipe-card${top?' top-card':''}" style="transform:${top?'none':`translateY(${i*13}px) scale(${1-i*.05})`};z-index:${3-i}"><div class="swipe-art ${esc(S.session.moodId)}"><div class="card-badge">${badge(r,true)}</div><span class="big">${esc(d?.emoji??'🍽️')}</span>${top?'<div class="stamp tonight-stamp">TONIGHT</div><div class="stamp later-stamp">LATER</div><div class="stamp nope-stamp">NOPE</div>':''}</div><div class="swipe-content"><div class="eyebrow">ON THE MENU</div><h2>${esc(nameFor(r))}</h2>${ingChips(r)}${d?'':'<span class="badge yours">Yours</span>'}<p class="pantry-short">${d?'Just add your everyday pantry basics.':'Made your way. No rules here.'}</p></div></div>`}).join('')}</div>
+<div class="deck-stack" id="deck">${p.map((r,i)=>({r,i})).reverse().map(({r,i})=>{const d=dishFor(r),top=i===0;return`<div class="swipe-card${top?' top-card':''}" style="transform:${top?'none':`translateY(${i*13}px) scale(${1-i*.05})`};z-index:${3-i}"><div class="swipe-art ${esc(S.session.moodId)}"><div class="card-badge">${badge(r,true)}</div><span class="big">${esc(d?.emoji??'🍽️')}</span>${top?'<div class="stamp tonight-stamp">TONIGHT</div><div class="stamp later-stamp">LATER</div><div class="stamp nope-stamp">NOPE</div>':''}</div><div class="swipe-content"><div class="eyebrow">${d?esc(d.cuisine.toUpperCase())+(d.time?' · '+mins(d.time).toUpperCase():''):'ON THE MENU'}</div><h2>${esc(nameFor(r))}</h2>${ingChips(d)}${d?'':'<span class="badge yours">Yours</span>'}<p class="pantry-short">${d?'Just add your everyday pantry basics.':'Made your way. No rules here.'}</p></div></div>`}).join('')}</div>
 <div class="direction-labels"><span>← Later this week</span><span>Tonight ✓ →</span></div>
 <div class="decision-buttons"><button class="round-action later-action" aria-label="Later this week" data-act="decide" data-d="later">${ic('clock')}</button><button class="round-action skip-action" aria-label="Not for me" data-act="decide" data-d="skip">${ic('x')}</button><button class="round-action tonight-action" aria-label="Tonight" data-act="decide" data-d="tonight">${ic('check')}</button></div>
 <p class="deck-hint">Swipe a little. Decide a lot.</p>`},
-summary:()=>{const t=by('tonight'),l=by('later'),s=by('skip');return`<div class="summary-brand">🍽️ PlateUp</div><div class="celebration"><div class="burst-emoji">🍽️</div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><h1>Dinner, decided.</h1><p>Here's how you sorted tonight.</p></div>
-<section class="summary-card"><div class="summary-title"><h2>${ic('check')} Tonight's shortlist</h2><span class="count tonight-count">${t.length}</span></div>${t.map(r=>{const d=dishFor(r),m=d?match(d,S.kitchen):null;return`<div class="shortlist-row"><span class="dish-emoji">${esc(d?.emoji??'🍽️')}</span><div class="dish-copy"><h3>${esc(nameFor(r))}</h3><p class="${m&&m.missing.length?'need-text':'ready-text'}">${!d?'Your own dish':m.missing.length?esc('Need: '+m.missing.join(', ')):'Ready to cook'}</p></div>${badge(r)}</div>`}).join('')}${t.length?'':'<p class="muted-text">Nothing shortlisted for tonight.</p>'}</section>
+summary:()=>{const t=by('tonight'),l=by('later'),s=by('skip');return`<div class="summary-brand">🍽️ PlateUp</div><div class="celebration"><div class="burst-emoji">🍽️</div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><h1>Dinner, decided.</h1><p>Here's how you sorted tonight. Tap any dish for its recipe.</p></div>
+<section class="summary-card"><div class="summary-title"><h2>${ic('check')} Tonight's shortlist</h2><span class="count tonight-count">${t.length}</span></div>${t.map(r=>{const d=dishFor(r),m=d?match(d,S.kitchen):null;return`<button class="shortlist-row" style="width:100%;text-align:left" data-act="recipe" data-id="${esc(r.dishId||'')}" data-name="${esc(nameFor(r))}" data-ret="summary"><span class="dish-emoji">${esc(d?.emoji??'🍽️')}</span><div class="dish-copy"><h3>${esc(nameFor(r))}</h3><p class="${m&&m.missing.length?'need-text':'ready-text'}">${!d?'Your own dish':m.missing.length?esc('Need: '+m.missing.join(', ')):'Ready to cook'}</p></div>${badge(r)}</button>`}).join('')}${t.length?'':'<p class="muted-text">Nothing shortlisted for tonight.</p>'}</section>
 <section class="summary-card later-card"><div class="summary-title"><h2>${ic('clock')} Later this week</h2><span class="count later-count">${l.length}</span></div><div class="chips">${l.map(r=>`<span class="summary-pill later-pill">${esc(dishFor(r)?.emoji??'🍽️')} ${esc(nameFor(r))}</span>`).join('')}</div>${l.length?'':'<p class="muted-text">Nothing saved for later.</p>'}</section>
 <section class="summary-card skipped-card"><div class="summary-title"><h2>${ic('x')} Not for me <span class="skip-count">· ${s.length}</span></h2>${s.length?`<button class="text-button" data-act="skipped">${S.showSkipped?'Hide':'Show'}</button>`:''}</div>${S.showSkipped&&s.length?`<div class="chips">${s.map(r=>`<span class="summary-pill skip-pill">${esc(dishFor(r)?.emoji??'🍽️')} ${esc(nameFor(r))}</span>`).join('')}</div>`:''}</section>
 ${dock(`<button class="primary-button" data-act="summary">${t.length>1?'🎲 Pick one for me':t.length===1?esc(`Let's cook ${nameFor(t[0])}`):'Swipe again'}</button><button class="text-button" data-act="home">Start over</button>`)}`},
-pick:()=>{const r=S.pick,d=dishFor(r),miss=d?match(d,S.kitchen).missing:[];return`${back('Tonight’s Pick','tosummary')}<div class="pick-label">Tonight you're making</div><div class="pick-burst"><span class="spark s1">✦</span><span class="spark s2">✧</span><article class="pick-card">${badge(r,true)}<div class="pick-emoji">${esc(d?.emoji??'🍽️')}</div><h1>${esc(nameFor(r))}</h1>${ingChips(r,true)}</article></div>
-<p class="allergy">⚠️ <span>Check every ingredient for allergies and dietary needs before you cook.</span></p>
+pick:()=>{const r=S.pick,d=dishFor(r),miss=d?match(d,S.kitchen).missing:[];return`${back('Tonight’s Pick','tosummary')}<div class="pick-label">Tonight you're making</div><div class="pick-burst"><span class="spark s1">✦</span><span class="spark s2">✧</span><article class="pick-card">${badge(r,true)}<div class="pick-emoji">${esc(d?.emoji??'🍽️')}</div><h1>${esc(nameFor(r))}</h1>${ingChips(d,true)}</article></div>
 ${d?(miss.length?`<p class="grab-note">📝 <span><strong>Grab on the way:</strong> ${esc(miss.join(', '))}</span></p>`:`<p class="ready-note">${ic('check')} You've got everything you need.</p>`):''}
-${dock(`<button class="primary-button" data-act="good">Sounds good 👍</button>${by('tonight').length>1?`<button class="text-button" data-act="reroll">${ic('shuffle')} Reroll</button>`:''}<button class="back-summary" data-act="tosummary">Back to summary</button>`)}`}
+${dock(`<button class="primary-button" data-act="recipe" data-id="${esc(r.dishId||'')}" data-name="${esc(nameFor(r))}" data-ret="pick">👩‍🍳 See recipe &amp; cook</button>${by('tonight').length>1?`<button class="text-button" data-act="reroll">${ic('shuffle')} Reroll</button>`:''}<button class="back-summary" data-act="tosummary">Back to summary</button>`)}`},
+deleteacct:()=>`${back('Delete account','home')}<div class="page-heading"><h1>Delete your<br>account?</h1><p>This permanently deletes your PlateUp account, your saved kitchen, favourites and usage details. It can't be undone.</p></div>
+<div class="auth-card"><p class="auth-msg" role="alert">${esc(S.authMsg)}</p>
+<button class="primary-button" style="background:var(--ant-error)" data-act="delgo" ${S.authBusy?'disabled':''}>${S.authBusy?'Deleting…':'Yes, delete my account'}</button>
+<button class="text-button" data-act="home">Keep my account</button></div>`
 };
-function render(){root.className=`screen screen-${S.screen}`;root.innerHTML=V[S.screen]();if(S.screen==='deck')bindDrag()}
+let tick;
+function render(){root.className=`screen screen-${S.screen}`;root.innerHTML=V[S.screen]();if(S.screen==='deck')bindDrag();clearInterval(tick);if(S.screen==='cook'&&S.cook&&S.cook.timer)tick=setInterval(timerTick,500)}
 function go(s){S.screen=s;window.scrollTo(0,0);root.style.animation='none';void root.offsetWidth;root.style.animation='';render()}
-function home(){S.session=null;S.pick=null;S.showSkipped=false;go('home')}
-function pickOne(){const t=by('tonight').filter(r=>r!==S.pick);const pool=t.length?t:by('tonight');S.pick=pool[Math.floor(Math.random()*pool.length)];go('pick')}
+function home(){S.session=null;S.pick=null;S.showSkipped=false;S.aiMsg='';go('home')}
+function pickOne(){const t=by('tonight').filter(r=>r!==S.pick);const pool2=t.length?t:by('tonight');S.pick=pool2[Math.floor(Math.random()*pool2.length)];go('pick')}
+function openRecipe(id,name,ret){
+  const d=id?DB[id]:null;
+  S.recipe=d?{id,dish:d,name:d.name,emoji:d.emoji,cuisine:d.cuisine,time:d.time}:{id:'custom:'+name.toLowerCase().slice(0,60),dish:null,name,emoji:'🍽️',cuisine:'',time:null};
+  S.ret=ret||S.screen;go('recipe');log('recipe_opened',d?id:null);
+}
 
+// ---------- cook mode ----------
+let wake=null;
+async function wakeOn(){try{if('wakeLock' in navigator)wake=await navigator.wakeLock.request('screen')}catch(e){}}
+function wakeOff(){try{wake&&wake.release()}catch(e){}wake=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.screen==='cook')wakeOn()});
+function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.3);o.start(a.currentTime+t);o.stop(a.currentTime+t+.3)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}}
+function timerTick(){const c=S.cook;if(!c||!c.timer)return;const left=Math.max(0,Math.ceil((c.timer.end-Date.now())/1000));const el=$('#tleft');if(left===0&&!c.timer.rang){c.timer.rang=true;beep();render();return}if(el&&left>0)el.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`}
+
+// ---------- swipe deck ----------
 let busy=false;
 function decide(dir){
   if(busy)return;const r=pending()[0];if(!r)return;busy=true;
   const c=$('#deck .top-card');
   const tx={tonight:'translate(600px,40px) rotate(33deg)',later:'translate(-600px,40px) rotate(-33deg)',skip:'translate(0,-900px)'}[dir];
   if(c){c.classList.remove('drag');c.classList.add('flying');c.style.transform=tx}
+  if(dir==='tonight')log('tonight_chosen',r.dishId);
   setTimeout(()=>{r.decision=dir;busy=false;pending().length?render():go('summary')},matchMedia('(prefers-reduced-motion: reduce)').matches?0:220);
 }
 function bindDrag(){
@@ -386,18 +634,19 @@ function bindDrag(){
 }
 document.addEventListener('keydown',e=>{
   if(S.screen==='deck'){const k={ArrowRight:'tonight',ArrowLeft:'later',ArrowUp:'skip'}[e.key];if(k){e.preventDefault();decide(k)}}
+  if(S.screen==='cook'&&!S.cook.done){if(e.key==='ArrowRight'){e.preventDefault();$('[data-act=cooknext]')&&$('[data-act=cooknext]').click()}if(e.key==='ArrowLeft'&&S.cook.i>0){e.preventDefault();$('[data-act=cookprev]').click()}}
   if(e.key==='Enter'&&!e.shiftKey&&e.target.id==='addin'){e.preventDefault();addIngs()}
   if(e.key==='Enter'&&e.target.id==='ownin'){e.preventDefault();addOwn()}
 });
 function addIngs(){
   const box=$('#addin'),val=box.value;
-  const parts=val.split(/[\n,;]+/).map(s=>s.replace(/\b\d+(\.\d+)?\s*(kg|g|gm|gms|grams?|ml|l|litres?|pcs|pc|packets?|packs?|dozen|bunch|x)\b/gi,'').replace(/^[\s\-\*•\d.)x]+/,'').replace(/\s+/g,' ').trim().slice(0,60)).filter(Boolean);
+  const parts=val.split(/[\n,;]+/).map(s=>s.replace(/\b\d+(\.\d+)?\s*(kg|g|gm|gms|grams?|ml|l|litres?|liters?|lbs?|oz|pcs|pc|packets?|packs?|dozen|bunch|cans?|tins?|x)\b/gi,'').replace(/^[\s\-\*•\d.)x]+/,'').replace(/\s+/g,' ').trim().slice(0,60)).filter(Boolean);
   if(!parts.length){S.hint='Type an ingredient first, or paste a list separated by commas or new lines.';render();return}
   let added=0,custom=0;
   parts.forEach(p=>{const iid=resolve(p);
     if(iid){if(!has(S.draft,iid)){S.draft.push({id:uid(),ingredientId:iid,customName:null});added++}}
     else if(!S.draft.some(k=>k.customName&&k.customName.toLowerCase()===p.toLowerCase())){S.draft.push({id:uid(),ingredientId:null,customName:p.charAt(0).toUpperCase()+p.slice(1)});custom++}});
-  S.hint=(added||custom)?`Added ${added+custom}.`+(custom?` ${custom} not in our dish list yet, so ${custom===1?"it won't":"they won't"} count toward matches.`:''):'These items are already in your kitchen.';
+  S.hint=(added||custom)?`Added ${added+custom}.`+(custom?` ${custom} not in our recipe list yet, but the AI chef can still use ${custom===1?'it':'them'}.`:''):'These items are already in your kitchen.';
   render();$('#addin').focus();
 }
 function addOwn(){const v=$('#ownin').value.trim();if(!v)return;addRow(null,v);render();$('#ownin').focus()}
@@ -412,6 +661,39 @@ function friendly(e){
   if(m.includes('fetch')||m.includes('network'))return"Can't reach the server. Check your connection.";
   return e&&e.message?e.message:'Something went wrong. Try again.';
 }
+
+// ---------- planner ----------
+function makePlan(goal,len){
+  const cands=DISHES.filter(d=>inMood(d,goal)&&dietOk(d));if(!cands.length)return null;
+  const score=d=>match(d,S.kitchen).ratio*2+(S.ud[d.id]&&S.ud[d.id].rating===1?1:0)-(S.ud[d.id]&&S.ud[d.id].rating===-1?3:0)+Math.random()*1.5;
+  const days=[];let bag=[];
+  for(let i=0;i<len;i++){
+    if(!bag.length)bag=cands.slice().sort((a,b)=>score(b)-score(a));
+    let k=bag.findIndex(d=>!days.slice(-2).some(x=>x.cuisine===d.cuisine)&&!days.slice(-6).includes(d));if(k<0)k=0;
+    days.push(bag.splice(k,1)[0]);
+  }
+  return{goal,days,week:0,got:{}};
+}
+function shopList(ds){const c={};ds.forEach(d=>d.ings.forEach(i=>{c[i]=(c[i]||0)+1}));return Object.keys(c).map(id=>({id,name:(IB[id]||{name:id}).name,n:c[id],have:has(S.kitchen,id)})).sort((a,b)=>a.have-b.have||b.n-a.n)}
+
+// ---------- AI ----------
+async function askAI(){
+  if(S.guest){needAccount('use the AI chef');return}
+  const names=S.kitchen.map(kname).filter(Boolean);
+  if(!names.length){S.aiMsg='Add a few things to your kitchen first, then ask the AI chef.';render();return}
+  S.aiBusy=true;S.aiMsg='';render();
+  try{
+    const {data:{session}}=await sb.auth.getSession();
+    const r=await fetch(SB_URL+'/functions/v1/ai-recipe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(session&&session.access_token||'')},body:JSON.stringify({ingredients:names,mood:S.session&&S.session.moodId,diet:prefs().diet||'nonveg'})});
+    const j=await r.json().catch(()=>({}));
+    S.aiBusy=false;
+    if(!r.ok){S.aiMsg=j.error==='not_configured'?'The AI chef is coming very soon. Try a recipe above for now.':j.error==='limit'?`You've used today's ${j.limit} AI recipes. Come back tomorrow!`:j.error==='signin'?'Please sign in again to use the AI chef.':"The AI chef couldn't think of something right now. Try again in a minute.";render();return}
+    const a=j.recipe;log('ai_recipe',null,{cached:!!j.cached});
+    S.recipe={id:'ai:'+a.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,60),dish:null,ai:a,name:a.name,emoji:a.emoji,cuisine:a.cuisine,time:a.time_min};S.ret='matches';go('recipe');
+  }catch(e){S.aiBusy=false;S.aiMsg="Can't reach the AI chef. Check your connection.";render()}
+}
+
+// ---------- auth ----------
 document.addEventListener('submit',async e=>{
   if(e.target.id!=='authf')return;e.preventDefault();
   const email=$('#aemail').value.trim(),password=$('#apass').value,name=$('#aname')?$('#aname').value.trim():'';
@@ -425,30 +707,40 @@ document.addEventListener('submit',async e=>{
   S.authMsg='';S.authBusy=true;render();refill();
   try{
     if(S.authMode==='up'){
-      const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin,data:{full_name:name,adult:true,terms_v:TERMS_V,terms_at:new Date().toISOString()}}});if(error)throw error;
+      const gp=store.get('pu_guest_prefs',{});
+      const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin,data:{full_name:name,adult:true,terms_v:TERMS_V,terms_at:new Date().toISOString(),...(gp.onboarded?{diet:gp.diet,goal:gp.goal,onboarded:true}:{})}}});if(error)throw error;
       if(data.user&&data.user.identities&&data.user.identities.length===0)return fail('That email already has an account. Sign in instead.');
       if(data.user&&!data.session){S.authBusy=false;S.authOk=true;S.authMsg='Check your email to confirm your account, then sign in.';S.authMode='in';render();$('#aemail').value=email;return}
     }else{const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error}
     S.authBusy=false;
   }catch(x){fail(friendly(x))}
 });
+
+// ---------- clicks ----------
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
   switch(a){
-    case 'retry':if(S.user)enter(S.user);break;
+    case 'retry':enter(S.user);break;
     case 'authmode':S.authMode=S.authMode==='up'?'in':'up';S.authMsg='';S.authOk=false;render();break;
+    case 'guest':S.guest=true;store.set('pu_guest',true);enter(null);break;
+    case 'signin':S.guest=false;store.set('pu_guest',false);S.authMode='up';S.authMsg='';resetState();go('auth');break;
     case 'signout':await sb.auth.signOut();break;
     case 'accept':{if(!$('#cadult').checked){S.authMsg='Please tick the box to continue.';render();break}
       S.authBusy=true;S.authMsg='';render();
       const {data,error}=await sb.auth.updateUser({data:{adult:true,terms_v:TERMS_V,terms_at:new Date().toISOString()}});
       S.authBusy=false;if(error){S.authMsg=friendly(error);render();break}
       enter(data.user);break}
+    case 'prefs':S.ob={step:0,diet:prefs().diet,goal:prefs().goal,edit:true};S.draft=S.kitchen.map(k=>({...k}));go('onboard');break;
+    case 'obdiet':S.ob.diet=id;S.ob.step=1;render();window.scrollTo(0,0);break;
+    case 'obgoal':S.ob.goal=id;if(S.ob.edit){S.saving=true;render();await savePrefs({diet:S.ob.diet,goal:S.ob.goal,onboarded:true});S.saving=false;toast('Preferences saved');home();break}S.ob.step=2;render();window.scrollTo(0,0);break;
+    case 'obback':S.ob.step=Math.max(0,S.ob.step-1);render();break;
+    case 'obdone':S.saving=true;render();try{await savePrefs({diet:S.ob.diet,goal:S.ob.goal,onboarded:true});if(S.draft.length)await saveKitchen(S.draft);log('onboarded',null,{diet:S.ob.diet,goal:S.ob.goal});if(S.draft.length)log('kitchen_saved')}catch(x){}S.saving=false;home();break;
     case 'delask':S.authMsg='';S.authBusy=false;go('deleteacct');break;
     case 'delgo':{S.authBusy=true;S.authMsg='';render();
       const {error}=await sb.rpc('delete_my_account');
       if(error){S.authBusy=false;S.authMsg=/admin/i.test(error.message)?'The owner account can\'t be deleted from the app.':friendly(error);render();break}
       startMsg='Your account and data have been deleted.';await sb.auth.signOut({scope:'local'});break}
-    case 'google':{S.authBusy=true;S.authMsg='';render();const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});if(error){S.authBusy=false;S.authMsg=/provider is not enabled|Unsupported provider/i.test(error.message)?'Google sign-in is being set up. Use email for now.':friendly(error);render()}break}
+    case 'google':{S.authBusy=true;S.authMsg='';render();const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});if(error){S.authBusy=false;S.authMsg=friendly(error);render()}break}
     case 'edit':S.draft=S.kitchen.map(k=>({...k}));S.hint='';S.saveErr='';go('kitchen');break;
     case 'home':home();break;
     case 'toggle':S.draft=has(S.draft,id)?S.draft.filter(k=>k.ingredientId!==id):[...S.draft,{id:uid(),ingredientId:id,customName:null}];render();break;
@@ -456,30 +748,72 @@ document.addEventListener('click',async e=>{
     case 'addings':addIngs();break;
     case 'clear':S.draft=[];S.hint='Kitchen cleared. Tap Save kitchen to keep it empty.';render();break;
     case 'save':S.saving=true;S.saveErr='';render();
-      try{await saveKitchen(S.draft);S.saving=false;go('home')}
+      try{await saveKitchen(S.draft);S.saving=false;log('kitchen_saved');toast('Kitchen saved');go('home')}
       catch(x){S.saving=false;S.saveErr="Couldn't save your kitchen. Try again.";render()}
       break;
-    case 'mood':b.style.transform='scale(1.025)';setTimeout(()=>{S.session={id:uid(),moodId:id,rows:[]};S.showHidden=false;lineup(id).visible.forEach(x=>addRow(x.d.id,null));go('matches')},150);break;
-    case 'hidden':{const L=lineup(S.session.moodId);if(S.showHidden){const h=new Set(L.hidden.map(x=>x.d.id));S.session.rows=S.session.rows.filter(r=>!(r.dishId&&h.has(r.dishId)));S.session.rows.forEach((r,i)=>r.position=i)}else L.hidden.forEach(x=>addRow(x.d.id,null));S.showHidden=!S.showHidden;render();break}
+    case 'mood':b.style.transform='scale(1.02)';log('mood_picked',null,{mood:id});setTimeout(()=>{S.session={id:uid(),moodId:id,rows:[]};S.showHidden=false;S.cuisine='all';S.aiMsg='';rebuildRows();go('matches')},150);break;
+    case 'cuisine':S.cuisine=id;rebuildRows();render();break;
+    case 'hidden':S.showHidden=!S.showHidden;rebuildRows();render();break;
     case 'own':addOwn();break;
-    case 'start':rows().forEach(r=>r.decision=null);go('deck');break;
+    case 'start':rows().forEach(r=>r.decision=null);log('swipe_started',null,{n:rows().length});go('deck');break;
     case 'decide':decide(b.dataset.d);break;
     case 'skipped':S.showSkipped=!S.showSkipped;render();break;
     case 'summary':if(by('tonight').length){S.pick=null;pickOne()}else{rows().forEach(r=>{if(r.decision!=='skip')r.decision=null});if(!pending().length)rows().forEach(r=>r.decision=null);go('deck')}break;
     case 'reroll':pickOne();break;
     case 'tosummary':go('summary');break;
-    case 'good':home();break;
+    case 'recipe':openRecipe(id||null,b.dataset.name||'',b.dataset.ret||S.screen);break;
+    case 'video':log('video_opened',S.recipe&&S.recipe.dish?S.recipe.id:null);break;
+    case 'report':log('report_problem',S.recipe&&S.recipe.dish?S.recipe.id:null);break;
+    case 'fav':{const r=S.recipe,now=!(S.ud[r.id]||{}).favorite;if(await setUD(r.id,r.name,{favorite:now})){log('favorited',r.dish?r.id:null);toast(now?'Saved to favourites':'Removed from favourites');render()}break}
+    case 'ai':askAI();break;
+    case 'cookstart':S.cook={i:0,timer:null,done:false,rating:null};log('cook_started',S.recipe.dish?S.recipe.id:null);wakeOn();go('cook');break;
+    case 'cooknext':{const n=(S.recipe.dish?S.recipe.dish.steps:S.recipe.ai.steps).length;if(S.cook.i<n-1){S.cook.i++;S.cook.timer=null;render()}else{S.cook.done=true;S.cook.timer=null;log('cooked',S.recipe.dish?S.recipe.id:null);if(!S.guest){const r=S.recipe,cur=S.ud[r.id]||{};setUD(r.id,r.name,{cooked_count:(cur.cooked_count||0)+1,last_cooked:new Date().toISOString()})}go('cook')}break}
+    case 'cookprev':if(S.cook.i>0){S.cook.i--;S.cook.timer=null;render()}break;
+    case 'cookexit':wakeOff();S.cook=null;go('recipe');break;
+    case 'timer':S.cook.timer={end:Date.now()+parseInt(b.dataset.m,10)*60000,rang:false};render();break;
+    case 'timerstop':S.cook.timer=null;render();break;
+    case 'rate':{const v=parseInt(b.dataset.v,10);S.cook.rating=v;render();if(S.guest){needAccount('save ratings');break}const r=S.recipe;await setUD(r.id,r.name,{rating:v});log('rated',r.dish?r.id:null,{v});break}
+    case 'cookfinish':wakeOff();S.cook=null;toast('Nice cooking! 🎉');home();break;
+    case 'favs':go('favs');break;
+    case 'planner':S.planCfg={goal:prefs().goal||'healthy',len:7};go('planner');break;
+    case 'plgoal':S.planCfg.goal=id;render();break;
+    case 'pllen':S.planCfg.len=parseInt(b.dataset.v,10);render();break;
+    case 'plmake':{const p=makePlan(S.planCfg.goal,S.planCfg.len);if(!p){toast('No dishes for that goal and diet yet.');break}S.plan=p;log('plan_created',null,{goal:p.goal,len:p.days.length});go('plan');break}
+    case 'plweek':S.plan.week=parseInt(b.dataset.v,10);render();break;
+    case 'plcheck':S.plan.got[id]=b.checked;break;
+    case 'plshare':{const pl=S.plan,ds=pl.days.slice(pl.week*7,pl.week*7+7),list=shopList(ds).filter(x=>!x.have);
+      const txt=`🛒 PlateUp shopping list (${MB[pl.goal].name}${pl.days.length>7?', week '+(pl.week+1):''})\n\n`+list.map(x=>'• '+x.name).join('\n')+`\n\n🍽️ Dinners:\n`+ds.map((d,i)=>DAYS[i]+': '+d.name).join('\n')+`\n\nMade with PlateUp · ${location.origin}`;
+      log('plan_shared');
+      if(navigator.share){try{await navigator.share({title:'PlateUp shopping list',text:txt})}catch(x){}}else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');break}
+    case 'plbought':{const ids=Object.keys(S.plan.got).filter(k=>S.plan.got[k]&&!has(S.kitchen,k));if(!ids.length){toast('Tick the items you bought first.');break}
+      try{await saveKitchen([...S.kitchen,...ids.map(i=>({id:uid(),ingredientId:i,customName:null}))]);S.plan.got={};toast(`Added ${ids.length} item${ids.length===1?'':'s'} to your kitchen`);log('kitchen_saved');render()}catch(x){toast("Couldn't update your kitchen.")}break}
     case 'install':if(installEvt){installEvt.prompt();try{await installEvt.userChoice}catch(x){}installEvt=null;render()}break;
   }
 });
-function resetState(){S.kitchen=[];S.draft=[];S.session=null;S.pick=null;S.hint='';S.saveErr='';S.showHidden=false;S.showSkipped=false}
-function recordVisit(){fetch('/api/geo').then(r=>r.ok?r.json():{}).catch(()=>({})).then(g=>sb.rpc('record_visit',{p_country:g.country||null,p_region:g.region||null,p_city:g.city||null})).catch(()=>{})}
+
+// ---------- startup ----------
+function resetState(){S.kitchen=[];S.draft=[];S.session=null;S.pick=null;S.hint='';S.saveErr='';S.showHidden=false;S.showSkipped=false;S.ud={};S.recipe=null;S.cook=null;S.plan=null;S.aiMsg=''}
+function recordVisit(){if(S.guest)return;fetch('/api/geo').then(r=>r.ok?r.json():{}).catch(()=>({})).then(g=>sb.rpc('record_visit',{p_country:g.country||null,p_region:g.region||null,p_city:g.city||null})).catch(()=>{})}
 async function enter(u){
   S.user=u;resetState();S.bootErr=false;S.authMsg='';S.authBusy=false;
-  if(!hasConsent(u)){go('consent');return}
-  go('boot');const me=u.id;
-  try{if(!dataLoaded)await loadData();await loadKitchen();if(!S.user||S.user.id!==me)return;go('home');recordVisit()}
-  catch(e){S.bootErr=true;render()}
+  if(u&&!hasConsent(u)){go('consent');return}
+  go('boot');const me=u?u.id:'guest';
+  try{
+    if(!dataLoaded)await loadData();
+    loadPrefs();
+    if(u){ // carry a guest kitchen over to a new account
+      await loadKitchen();
+      const gk=store.get('pu_guest_kitchen',[]);
+      if(!S.kitchen.length&&gk.length){try{await saveKitchen(gk.map(k=>({...k,id:uid()})))}catch(x){}store.set('pu_guest_kitchen',[])}
+      const gp=store.get('pu_guest_prefs',{});
+      if(!prefs().onboarded&&gp.onboarded){await savePrefs({diet:gp.diet,goal:gp.goal,onboarded:true})}
+      await loadUD();
+    }else await loadKitchen();
+    if(me!==(S.user?S.user.id:'guest'))return;
+    log('app_open');
+    if(!prefs().onboarded){S.ob={step:0,diet:null,goal:null};S.draft=S.kitchen.map(k=>({...k}));go('onboard')}else go('home');
+    recordVisit();
+  }catch(e){S.bootErr=true;render()}
 }
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(S.screen==='home')render()});
 window.addEventListener('appinstalled',()=>{installEvt=null;if(S.screen==='home')render()});
@@ -489,8 +823,10 @@ let startMsg='';
 let curUser=null;
 sb.auth.onAuthStateChange((ev,sess)=>{
   const u=sess&&sess.user||null;
-  if(u&&(!curUser||curUser.id!==u.id)){curUser=u;setTimeout(()=>enter(u),0)}
-  else if(!u){curUser=null;S.user=null;resetState();S.authBusy=false;S.authMode='in';S.authMsg=startMsg;startMsg='';S.authOk=false;go('auth')}
+  if(u&&(!curUser||curUser.id!==u.id)){curUser=u;S.guest=false;store.set('pu_guest',false);setTimeout(()=>enter(u),0)}
+  else if(!u){curUser=null;S.user=null;resetState();S.authBusy=false;
+    if(store.get('pu_guest',false)&&!startMsg){S.guest=true;setTimeout(()=>enter(null),0);return}
+    S.guest=false;S.authMode='in';S.authMsg=startMsg;startMsg='';S.authOk=false;go('auth')}
 });
 }
 </script>

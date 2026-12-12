@@ -1,0 +1,58 @@
+
+/* ---- Ant Design 5 design tokens, applied to PlateUp's brand (colorPrimary #136F63) ---- */
+:root{
+  --ant-primary:#136f63;--ant-primary-hover:#297d6f;--ant-primary-active:#094a43;
+  --ant-error:#d9483b;--ant-error-bg:#fff4f0;
+  --ant-font:14px;--ant-font-sm:12px;--ant-font-lg:16px;--ant-font-xl:20px;
+  --ant-h1:38px;--ant-h2:30px;--ant-h3:24px;--ant-h4:20px;--ant-h5:16px;
+  --ant-radius-sm:6px;--ant-radius:8px;--ant-radius-lg:12px;--ant-radius-card:16px;
+  --ant-xxs:4px;--ant-xs:8px;--ant-sm:12px;--ant-md:16px;--ant-lg:24px;--ant-xl:32px;
+  --ant-control-lg:48px;
+  --ant-ease-out:cubic-bezier(0.215,0.61,0.355,1);--ant-ease-in-out:cubic-bezier(0.645,0.045,0.355,1);--ant-ease-out-back:cubic-bezier(0.12,0.4,0.29,1.46);
+  --ant-fast:.1s;--ant-mid:.2s;--ant-slow:.3s;
+  --ant-shadow-1:0 1px 2px 0 rgba(0,0,0,.03),0 1px 6px -1px rgba(0,0,0,.02),0 2px 4px 0 rgba(0,0,0,.02);
+  --ant-shadow-2:0 6px 16px 0 rgba(0,0,0,.08),0 3px 6px -4px rgba(0,0,0,.12),0 9px 28px 8px rgba(0,0,0,.05);
+  --card-shadow:var(--ant-shadow-1);
+}
+body{font-size:var(--ant-font);line-height:1.5714}
+/* readable type: nothing below Ant's small size (12px) for body copy */
+.eyebrow{font-size:11px;letter-spacing:1.2px}
+.home-intro p,.page-heading p,.muted-text,.pantry-note,.hint,.sample-note,.dish-copy p,.badge,.home-footer,.legal,.allergy,.mood-copy>span,.kitchen-preview .owned,.ingredient,.add-dish-section>p,.deck-hint,.skip-caption,.pantry-short,.summary-pill,.count,.copyright,.auth-msg,.quick-link span,.fchip,.choice span{font-size:var(--ant-font-sm)}
+.dish-copy h3,.shortlist-row .dish-copy h3{font-size:var(--ant-font)}
+.page-heading p,.home-intro p{line-height:1.6667}
+.home-bottom{font-size:10px}
+/* shape: Ant radii scaled for touch */
+.primary-button,.google-btn,.sec-button,.guest-btn,.install{border-radius:var(--ant-radius-lg);min-height:var(--ant-control-lg)}
+.primary-button{min-height:52px}
+.kitchen-card,.mood-card,.dish-row,.auth-card,.summary-card,.empty-card,.quick-link,.choice,.ai-card,.steps li,.timer,.pick-card,.swipe-card{border-radius:var(--ant-radius-card)}
+.input-box,.auth-card input,.add-button{border-radius:var(--ant-radius-lg)}
+.badge,.mood-chip,.fchip,.ingredient{border-radius:100px}
+/* depth: Ant's layered shadows */
+.kitchen-card,.dish-row,.auth-card,.summary-card,.quick-link,.pick-card{box-shadow:var(--ant-shadow-1)}
+.swipe-card{box-shadow:var(--ant-shadow-2)}
+.mood-card:hover,.quick-link:hover,button.dish-row:hover{box-shadow:var(--ant-shadow-2);transform:translateY(-1px)}
+/* motion: Ant durations and easing */
+.mood-card,.quick-link,button.dish-row,.choice,.fchip,.primary-button,.sec-button,.round-action{transition:transform var(--ant-mid) var(--ant-ease-out),box-shadow var(--ant-mid) var(--ant-ease-out),background-color var(--ant-mid) var(--ant-ease-out),border-color var(--ant-mid) var(--ant-ease-out)}
+.primary-button:hover{filter:none;background:var(--ant-primary-hover)}
+.primary-button:active{background:var(--ant-primary-active);transform:scale(.99)}
+.sec-button:hover,.guest-btn:hover,.google-btn:hover,.fchip:hover{border-color:var(--ant-primary-hover);color:var(--ant-primary-hover)}
+.yt:hover{color:#fff!important;filter:brightness(1.08)}
+.choice:hover{border-color:var(--ant-primary-hover)}
+@keyframes screen-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.screen{animation:screen-in var(--ant-slow) var(--ant-ease-out) both}
+/* focus: Ant-style outline ring */
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--ant-primary-hover);outline-offset:2px}
+.auth-card input:focus,.input-box:focus-within{border-color:var(--ant-primary-hover);box-shadow:0 0 0 3px rgba(19,111,99,.12);outline:none}
+.input-box textarea:focus,.input-box input:focus{outline:none}
+/* error states (Ant error palette) */
+.err,.auth-msg:not(.ok):not(:empty){color:var(--ant-error)}
+.danger{color:var(--ant-error)!important}
+/* skeleton loading (Ant Skeleton) */
+.skel{display:grid;gap:12px;width:100%;margin-top:24px}
+.skel i{display:block;height:72px;border-radius:var(--ant-radius-card);background:linear-gradient(90deg,rgba(0,0,0,.06) 25%,rgba(0,0,0,.15) 37%,rgba(0,0,0,.06) 63%);background-size:400% 100%;animation:skel 1.4s ease infinite}
+@keyframes skel{0%{background-position:100% 50%}100%{background-position:0 50%}}
+/* toast = Ant message */
+.toast{background:#fff;color:rgba(0,0,0,.88);box-shadow:var(--ant-shadow-2);border-radius:var(--ant-radius);padding:9px 14px;display:flex;gap:8px;align-items:center;top:20px;bottom:auto;animation:toast-in var(--ant-slow) var(--ant-ease-out-back) both}
+.toast::before{content:"✓";width:16px;height:16px;border-radius:50%;background:var(--ant-primary);color:#fff;font-size:10px;display:grid;place-items:center;flex:none}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.skel i{animation:none}}

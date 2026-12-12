@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <style>
-:root{--bg:#FBF8F1;--card:#fff;--ink:#1B2433;--muted:#635E53;--line:#E9E2D4;--teal:#136F63;--mint:#DDF2EC;--leaf:#6BAF5C;--slate:#5B7DB1;--slatet:#EBF1FF;--grey:#9A9488}
+:root{--bg:#f5f5f5;--card:#fff;--ink:rgba(0,0,0,.88);--muted:rgba(0,0,0,.45);--line:#f0f0f0;--teal:#136F63;--mint:#e6f4f1;--leaf:#52c41a;--slate:#1677ff;--slatet:#e6f4ff;--grey:rgba(0,0,0,.25);--err:#d9483b;--shadow:0 1px 2px 0 rgba(0,0,0,.03),0 1px 6px -1px rgba(0,0,0,.02),0 2px 4px 0 rgba(0,0,0,.02)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5714 Inter,system-ui,sans-serif}
 h1,h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;margin:0;letter-spacing:-.02em}
 button{font:inherit;cursor:pointer;border:0}
 main{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
@@ -19,35 +19,35 @@ main{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
 .brand{font-family:"Plus Jakarta Sans";font-weight:800;color:var(--teal);font-size:20px}
 .tag{background:var(--teal);color:#fff;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}
 .sp{flex:1}
-.btn{min-height:40px;padding:0 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600;color:var(--ink)}
-.btn.pri{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn{height:32px;padding:0 15px;border-radius:6px;background:var(--card);border:1px solid #d9d9d9;font-weight:500;color:var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.02);transition:all .2s cubic-bezier(.645,.045,.355,1)}.btn:hover{color:#297d6f;border-color:#297d6f}
+.btn.pri{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 2px 0 rgba(19,111,99,.1)}.btn.pri:hover{background:#297d6f;color:#fff}
 .head{margin:22px 0 18px}
-.head h1{font-size:34px;line-height:1.1}
+.head h1{font-size:30px;line-height:1.27;font-weight:600}
 .head p{color:var(--muted);margin:6px 0 0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 24px -8px rgba(27,36,51,.08)}
-.kpi .n{font-family:"Plus Jakarta Sans";font-weight:800;font-size:34px;line-height:1.1}
-.kpi .l{color:var(--muted);font-size:13px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;box-shadow:var(--shadow)}
+.kpi .n{font-family:Inter;font-weight:600;font-size:30px;line-height:1.3;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--muted);font-size:14px;font-weight:400}
 .kpi .s{color:var(--muted);font-size:12px;margin-top:4px}
 .kpi.hero{background:var(--teal);color:#fff;border-color:var(--teal)}
 .kpi.hero .l,.kpi.hero .s{color:#d6eee9}
 .grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;margin-top:12px}
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card h2{font-size:17px;margin-bottom:12px}
+.card h2{font-size:16px;font-weight:600;margin:-4px 0 16px;font-family:Inter}
 .chart{display:flex;align-items:flex-end;gap:3px;height:160px;border-bottom:1px solid var(--line)}
 .chart div{flex:1;background:var(--mint);border-radius:4px 4px 0 0;position:relative;min-height:2px}
 .chart div.on{background:var(--teal)}
 .axis{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px}
 .rows{display:flex;flex-direction:column;gap:9px}
 .row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;align-items:center;gap:10px;font-size:14px}
-.row .bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.row .bar{height:8px;background:rgba(0,0,0,.06);border-radius:99px;overflow:hidden}
 .row .bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
 .row b{text-align:right;font-weight:700}
 .row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .empty{color:var(--muted);font-size:14px}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;color:var(--muted);font-weight:600;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{text-align:left;color:var(--ink);font-weight:600;padding:12px 8px;background:#fafafa;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 .pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;background:var(--slatet);color:#224778}
 .pill.g{background:#E6F4EE;color:#0E5309}
@@ -55,7 +55,8 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 .gate{max-width:420px;margin:12vh auto;text-align:center}
 .gate .card{text-align:left;display:flex;flex-direction:column;gap:12px;margin-top:18px}
 .gate input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;background:var(--bg)}
-.err{color:#224778;font-weight:600;font-size:13px;min-height:18px}
+.err{color:var(--err);font-size:14px;min-height:18px}
+.funnel{display:flex;flex-direction:column;gap:10px}.fstep{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:14px}.fbar{height:22px;background:rgba(0,0,0,.04);border-radius:4px;overflow:hidden}.fbar i{display:block;height:100%;background:linear-gradient(90deg,#136f63,#297d6f);border-radius:4px}.fstep b{text-align:right;font-variant-numeric:tabular-nums}.fstep small{color:var(--muted);font-weight:400}.tag{display:inline-block;padding:0 7px;border-radius:4px;font-size:12px;line-height:20px;border:1px solid}.tag.g{color:#389e0d;background:#f6ffed;border-color:#b7eb8f}.tag.r{color:#cf1322;background:#fff1f0;border-color:#ffa39e}.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}.mini div{background:#fafafa;border-radius:8px;padding:12px}.mini b{display:block;font-size:22px;font-weight:600}.mini span{color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
@@ -122,6 +123,15 @@ async function load(){
     <thead><tr><th>Name</th><th>Email</th><th>Sign-in</th><th>Location</th><th>Joined</th><th>Last seen</th><th>Visits</th><th>Kitchen</th></tr></thead>
     <tbody>${(s.recent_users||[]).map(u=>`<tr><td>${esc(u.name||'—')}</td><td>${esc(u.email||'—')}</td><td><span class="pill ${u.provider==='google'?'g':''}">${u.provider==='google'?'Google':'Email'}</span></td><td>${esc([u.city,u.country&&cname(u.country)].filter(Boolean).join(', ')||'Unknown')}</td><td>${esc(fmtDate(u.joined))}</td><td>${esc(fmtAgo(u.last_seen))}</td><td>${u.visits}</td><td>${u.kitchen_items} items</td></tr>`).join('')}</tbody></table></div>
   <p class="note">Location is approximate (city level, from the visitor's network) and is recorded when someone opens the app. Users who haven't opened it since this was added show as Unknown. Only admins can see this page.</p></section>`;
+  const ins=await sb.rpc('admin_insights');
+  if(!ins.error&&ins.data){const I=ins.data,f=I.funnel||[],top=Math.max(1,...f.map(x=>x.people));
+    const sec=document.createElement('section');sec.className='grid';sec.innerHTML=`
+    <section class="card"><h2>Funnel, last 30 days</h2><div class="mini"><div><b>${I.recipes}</b><span>Recipes in the app</span></div><div><b>${I.ai_recipes_30d}</b><span>AI recipes made</span></div><div><b>${I.reports_30d}</b><span>Problem reports</span></div><div><b style="color:${I.errors_7d?'var(--err)':'inherit'}">${I.errors_7d}</b><span>App errors (7 days)</span></div></div>
+    <div class="funnel">${f.map((x,i)=>`<div class="fstep"><span>${esc(x.label)}</span><div class="fbar"><i style="width:${Math.max(x.people?3:0,x.people/top*100)}%"></i></div><b>${x.people} <small>${i&&f[0].people?Math.round(x.people/f[0].people*100)+'%':''}</small></b></div>`).join('')}</div>
+    <p class="note">People counted once per step (signed-in users and guests). Percentages are of everyone who opened the app.</p></section>
+    <section class="card"><h2>Most cooked and saved recipes</h2>${(I.top_cooked||[]).length?`<div class="scroll"><table><thead><tr><th>Recipe</th><th>Cooked</th><th>Saved</th><th>Ratings</th></tr></thead><tbody>${I.top_cooked.map(r=>`<tr><td>${esc(r.name||r.dish_id)}</td><td>${r.cooked}</td><td>${r.favs}</td><td>${r.up?`<span class="tag g">😋 ${r.up}</span> `:''}${r.down?`<span class="tag r">😕 ${r.down}</span>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No one has cooked or saved a recipe yet.</p>'}
+    ${(I.disliked||[]).length?`<h2 style="margin-top:20px">Recipes to fix</h2>${I.disliked.map(r=>`<p style="margin:6px 0">${esc(r.name||r.dish_id)} <span class="tag r">😕 ${r.down}</span></p>`).join('')}`:''}</section>`;
+    app.appendChild(sec);}
   document.getElementById('rf').onclick=load;
   document.getElementById('so').onclick=()=>sb.auth.signOut();
 }
