@@ -297,6 +297,22 @@ button.dish-row{width:100%;text-align:left;color:var(--foreground)}
 .empty-state big{display:block;font-size:46px;margin-bottom:8px}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--foreground);color:var(--background);padding:10px 16px;border-radius:100px;font-size:12px;font-weight:600;z-index:50;animation:screen-in .2s ease both;max-width:90vw;text-align:center}
 
+/* Embedded YouTube recipe player */
+.video-player{margin-top:24px}
+.video-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.video-head h2,.video-results h2{font-size:15px;font-weight:800}
+.video-head .text-button{font-size:11px;min-height:36px;padding:0 8px;color:var(--primary)}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:16px;background:#111;box-shadow:var(--card-shadow)}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-results{display:grid;gap:10px;margin-top:14px}
+.video-result{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:9px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
+.video-result.active{border-color:var(--primary);background:var(--mint)}
+.video-result img{width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--muted)}
+.video-result span{display:grid;gap:5px;flex:1}
+.video-result strong{font-size:11px;line-height:1.45;font-weight:700}
+.video-result small{font-size:10px;color:var(--muted-foreground)}
+.video-result>svg{color:var(--primary);font-size:16px}
+
 /* ---- Ant Design 5 design tokens, applied to PlateUp's brand (colorPrimary #136F63) ---- */
 :root{
   --ant-primary:#136f63;--ant-primary-hover:#297d6f;--ant-primary-active:#094a43;
@@ -354,8 +370,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .toast::before{content:"✓";width:16px;height:16px;border-radius:50%;background:var(--ant-primary);color:#fff;font-size:10px;display:grid;place-items:center;flex:none}
 @keyframes toast-in{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
 @media(prefers-reduced-motion:reduce){.skel i{animation:none}}
-
-.video-player{margin-top:24px}.video-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.video-head h2,.video-results h2{font-size:15px;font-weight:800}.video-head .text-button{font-size:11px;min-height:36px;padding:0 8px;color:var(--primary)}.video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:16px;background:#111;box-shadow:var(--card-shadow)}.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.video-results{display:grid;gap:10px;margin-top:14px}.video-result{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:9px;border:1px solid var(--border);border-radius:14px;background:var(--card)}.video-result.active{border-color:var(--primary);background:var(--mint)}.video-result img{width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--muted)}.video-result span{display:grid;gap:5px;flex:1}.video-result strong{font-size:11px;line-height:1.45;font-weight:700}.video-result small{font-size:10px;color:var(--muted-foreground)}.video-result>svg{color:var(--primary);font-size:16px}
 </style>
 </head>
 <body>
@@ -384,7 +398,7 @@ const root=$('#screen');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const anonId=(()=>{let a=store.get('pu_anon',null);if(!a){a='g-'+Math.random().toString(36).slice(2,12);store.set('pu_anon',a)}return a})();
 let MOODS=[],ING=[],DISHES=[],IB={},DB={},MB={},ALIAS={},dataLoaded=false,installEvt=null;
-const S={screen:'boot',user:null,guest:false,prefs:{},kitchen:[],draft:[],hint:'',saveErr:'',saving:false,session:null,showHidden:false,showSkipped:false,pick:null,authMode:'in',authMsg:'',authOk:false,authBusy:false,bootErr:false,meal:mealNow(),cuisine:'all',recipe:null,ret:'home',cook:null,ob:null,ud:{},plan:null,aiBusy:false,aiMsg:''};
+const S={screen:'boot',user:null,guest:false,prefs:{},kitchen:[],draft:[],hint:'',saveErr:'',saving:false,session:null,showHidden:false,showSkipped:false,pick:null,authMode:'in',authMsg:'',authOk:false,authBusy:false,bootErr:false,meal:mealNow(),cuisine:'all',recipe:null,ret:'home',cook:null,ob:null,ud:{},plan:null,aiBusy:false,aiMsg:'',videoResults:[],videoLoading:false,videoError:'',videoId:null};
 
 // ---------- data ----------
 async function loadData(){
@@ -526,7 +540,8 @@ onboard:()=>{const o=S.ob;const N=o.edit?3:4,st=Math.min(o.step,N-1);const prog=
   <button class="choice" data-act="obplan"><big>🛒</big><div><strong>No, tell me what to buy</strong><span>A week of ${esc(MB[o.goal]?MB[o.goal].name.toLowerCase():'')} meals and a shopping list for it</span></div></button>
   <button class="choice" data-act="obhave"><big>🧊</big><div><strong>Yes, show me what I can cook</strong><span>Tap what's in your kitchen</span></div></button></div>
   ${dock(`<button class="text-button" data-act="obback">Back</button>`)}`;
-  return`${prog}<div class="page-heading"><div class="eyebrow">${lbl}</div><h1>What's in your<br>kitchen?</h1><p>Tap a few. You can add more later.</p></div><div class="chips">${STARTER.filter(i=>IB[i]&&(o.diet==='nonveg'||!NONVEG.has(i))&&!(o.diet==='veg'&&EGGY.has(i))).map(i=>{const on=has(S.draft,i);return`<button class="ingredient toggle ${on?'owned':'off'}" aria-pressed="${on}" data-act="toggle" data-id="${esc(i)}">${on?'✓ ':''}${esc(IB[i].name)}</button>`}).join('')}</div>
+  return`${prog}<div class="page-heading"><div class="eyebrow">${lbl}</div><h1>What's in your<br>kitchen?</h1><p>Tap a few, or add ingredients below to improve your matches.</p></div><div class="chips">${STARTER.filter(i=>IB[i]&&(o.diet==='nonveg'||!NONVEG.has(i))&&!(o.diet==='veg'&&EGGY.has(i))).map(i=>{const on=has(S.draft,i);return`<button class="ingredient toggle ${on?'owned':'off'}" aria-pressed="${on}" data-act="toggle" data-id="${esc(i)}">${on?'✓ ':''}${esc(IB[i].name)}</button>`}).join('')}</div>
+  <div class="section-label" style="margin-top:24px"><h2>Add more ingredients</h2></div><div class="input-box"><input id="obaddin" type="text" aria-label="Add more ingredients" placeholder="e.g. mushrooms, lentils, carrots"><button class="add-button" aria-label="Add ingredients" data-act="obaddings">${ic('plus')}</button></div><p class="muted-text" style="margin:8px 0 0">Separate multiple ingredients with commas. Ingredients in PlateUp's list improve recipe matching.</p>${S.hint?`<p class="hint" role="status">${esc(S.hint)}</p>`:''}<div class="chips selected-chips">${S.draft.filter(k=>!k.ingredientId).map(k=>`<button class="ingredient owned removable" data-act="rm" data-id="${esc(k.id)}" aria-label="Remove ${esc(kname(k))}">${esc(kname(k))}${ic('x')}</button>`).join('')}</div>
   ${dock(`<button class="primary-button" data-act="obdone" ${S.saving?'disabled':''}>${S.saving?'Saving…':`Show me meals ${ic('arrow-right')}`}</button><button class="text-button" data-act="obback">Back</button>`)}`},
 home:()=>{const k=S.kitchen,dl=DIETS.find(x=>x[0]===(prefs().diet||'nonveg'));return`<div class="brand"><span class="brand-icon">🍽️</span> PlateUp <button class="diet-pill" data-act="prefs" aria-label="Change diet and goal">${dl[1]} ${dl[2].split('-')[0]}</button>${S.guest?'<button class="signout" data-act="signin">Sign in</button>':'<button class="signout" data-act="signout">Sign out</button>'}</div>
 <div class="home-intro"><div class="eyebrow">${firstName()?esc('HI '+firstName().toUpperCase()+' · '):''}LESS THINKING. MORE EATING.</div><h1>What's for<br>${mealName(S.meal)}<span class="teal-text">?</span></h1><p>Pick a meal and a mood. We'll match it to your kitchen.</p></div>
@@ -562,9 +577,12 @@ recipe:()=>{const r=S.recipe,d=r.dish,ud=S.ud[r.id]||{},m=d?match(d,S.kitchen):n
 ${d?`<section class="rsec"><h2>Ingredients</h2>${ingChips(d)}<p class="pantry-short">Plus everyday pantry basics.</p>${m.missing.length?`<p class="grab-note">📝 <span><strong>Grab:</strong> ${esc(m.missing.join(', '))}</span></p>`:''}</section>`:r.ai?`<section class="rsec"><h2>Ingredients</h2><div class="chips">${r.ai.uses.map(x=>`<span class="ingredient owned">${esc(x)} ✓</span>`).join('')}${r.ai.also_need.map(x=>`<span class="ingredient missing">${esc(x)}</span>`).join('')}</div><p class="pantry-short">Plus everyday pantry basics.</p></section>`:''}
 <p class="allergy">⚠️ <span>Always check every ingredient for allergies and dietary needs before you cook.</span></p>
 ${steps.length?`<section class="rsec"><h2>Steps</h2><ol class="steps">${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></section>`:`<div class="empty-state"><big>🎬</big>We don't have written steps for this one yet. Watch a video to cook it.</div>`}
-<div class="row-btns"><a class="sec-button yt" href="${yt(r.name)}" target="_blank" rel="noopener" data-act="video">${ic('play')} Watch on YouTube</a><button class="sec-button ${ud.favorite?'on':''}" data-act="fav">${ic('heart')} ${ud.favorite?'Saved':'Save'}</button></div>
+<div class="row-btns"><button class="sec-button yt" data-act="video" ${S.videoLoading?'disabled':''}>${ic('play')} ${S.videoLoading?'Finding videos…':'Watch recipe video'}</button><button class="sec-button ${ud.favorite?'on':''}" data-act="fav">${ic('heart')} ${ud.favorite?'Saved':'Save'}</button></div>
+${S.videoError?'<p class="hint" role="status">'+esc(S.videoError)+'</p>':''}
+${S.videoId?'<section class="rsec video-player" aria-label="Recipe video"><div class="video-head"><h2>Now playing</h2><button class="text-button" data-act="closevideo">Back to recipe</button></div><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(S.videoId)+'?autoplay=1&rel=0" title="Recipe video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div></section>':''}
+${S.videoResults.length?'<section class="rsec"><h2>Recipe videos</h2><div class="video-results">'+S.videoResults.map(v=>'<button class="video-result '+(S.videoId===v.id?'active':'')+'" data-act="playvideo" data-id="'+esc(v.id)+'"><img src="'+esc(v.thumbnail)+'" alt="" loading="lazy"><span><strong>'+esc(v.title)+'</strong><small>'+esc(v.channel)+'</small></span>'+ic('play')+'</button>').join('')+'</div><a class="report" href="'+yt(r.name)+'" target="_blank" rel="noopener">See more on YouTube ↗</a></section>':''}
 <a class="report" href="mailto:ravikantbhagat997@gmail.com?subject=${encodeURIComponent('PlateUp: problem with '+r.name)}&body=${encodeURIComponent('Recipe: '+r.name+' ('+(r.id||'custom')+')\nWhat is wrong:\n')}" data-act="report">Report a problem with this recipe</a>
-${dock(steps.length?`<button class="primary-button" data-act="cookstart">👩‍🍳 Start cooking</button>`:`<a class="primary-button" href="${yt(r.name)}" target="_blank" rel="noopener" style="text-decoration:none">${ic('play')} Find a video</a>`)}`},
+${dock(steps.length?`<button class="primary-button" data-act="cookstart">👩‍🍳 Start cooking</button>`:`<button class="primary-button" data-act="video" ${S.videoLoading?'disabled':''}>${ic('play')} ${S.videoLoading?'Finding videos…':'Find a recipe video'}</button>`)}`},
 cook:()=>{const c=S.cook,r=S.recipe,steps=r.dish?r.dish.steps:r.ai.steps;
   if(c.done)return`<div class="summary-brand">🍽️ PlateUp</div><div class="celebration"><div class="burst-emoji">${esc(r.emoji)}</div><h1>You cooked it!</h1><p>How did ${esc(r.name)} turn out?</p></div><div class="rate"><button data-act="rate" data-v="1" class="${c.rating===1?'on':''}" aria-label="Loved it">😋</button><button data-act="rate" data-v="-1" class="${c.rating===-1?'on':''}" aria-label="Not great">😕</button></div><p class="muted-text" style="text-align:center">Your rating helps us pick better dinners for you.</p>${dock(`<button class="primary-button" data-act="cookfinish">Done ${ic('check')}</button>`)}`;
   const s=steps[c.i],t=parseTimer(s),left=c.timer?Math.max(0,Math.ceil((c.timer.end-Date.now())/1000)):null;
@@ -653,11 +671,11 @@ document.addEventListener('input',e=>{if(e.target.id==='ksearch'){S.ksearch=e.ta
 document.addEventListener('keydown',e=>{
   if(S.screen==='deck'){const k={ArrowRight:'tonight',ArrowLeft:'later',ArrowUp:'skip'}[e.key];if(k){e.preventDefault();decide(k)}}
   if(S.screen==='cook'&&!S.cook.done){if(e.key==='ArrowRight'){e.preventDefault();$('[data-act=cooknext]')&&$('[data-act=cooknext]').click()}if(e.key==='ArrowLeft'&&S.cook.i>0){e.preventDefault();$('[data-act=cookprev]').click()}}
-  if(e.key==='Enter'&&!e.shiftKey&&e.target.id==='addin'){e.preventDefault();addIngs()}
+  if(e.key==='Enter'&&!e.shiftKey&&['addin','obaddin'].includes(e.target.id)){e.preventDefault();addIngs(e.target.id)}
   if(e.key==='Enter'&&e.target.id==='ownin'){e.preventDefault();addOwn()}
 });
-function addIngs(){
-  const box=$('#addin'),val=box.value;
+function addIngs(inputId='addin'){
+  const box=$('#'+inputId),val=box.value;
   const parts=val.split(/[\n,;]+/).map(s=>s.replace(/\b\d+(\.\d+)?\s*(kg|g|gm|gms|grams?|ml|l|litres?|liters?|lbs?|oz|pcs|pc|packets?|packs?|dozen|bunch|cans?|tins?|x)\b/gi,'').replace(/^[\s\-\*•\d.)x]+/,'').replace(/\s+/g,' ').trim().slice(0,60)).filter(Boolean);
   if(!parts.length){S.hint='Type an ingredient first, or paste a list separated by commas or new lines.';render();return}
   let added=0,custom=0;
@@ -665,7 +683,7 @@ function addIngs(){
     if(iid){if(!has(S.draft,iid)){S.draft.push({id:uid(),ingredientId:iid,customName:null});added++}}
     else if(!S.draft.some(k=>k.customName&&k.customName.toLowerCase()===p.toLowerCase())){S.draft.push({id:uid(),ingredientId:null,customName:p.charAt(0).toUpperCase()+p.slice(1)});custom++}});
   S.hint=(added||custom)?`Added ${added+custom}.`+(custom?` ${custom} not in our recipe list yet, so ${custom===1?"it won't":"they won't"} count toward matches.`:''):'These items are already in your kitchen.';
-  render();$('#addin').focus();
+  render();const next=$('#'+inputId);if(next)next.focus();
 }
 function addOwn(){const v=$('#ownin').value.trim();if(!v)return;addRow(null,v);render();$('#ownin').focus()}
 function friendly(e){
@@ -776,6 +794,7 @@ document.addEventListener('click',async e=>{
     case 'toggle':S.draft=has(S.draft,id)?S.draft.filter(k=>k.ingredientId!==id):[...S.draft,{id:uid(),ingredientId:id,customName:null}];render();break;
     case 'rm':S.draft=S.draft.filter(k=>k.id!==id);render();break;
     case 'addings':addIngs();break;
+    case 'obaddings':addIngs('obaddin');break;
     case 'clear':S.draft=[];S.hint='Kitchen cleared. Tap Save kitchen to keep it empty.';render();break;
     case 'save':S.saving=true;S.saveErr='';render();
       try{await saveKitchen(S.draft);S.saving=false;log('kitchen_saved');toast('Kitchen saved');go('home')}
@@ -793,7 +812,22 @@ document.addEventListener('click',async e=>{
     case 'reroll':pickOne();break;
     case 'tosummary':go('summary');break;
     case 'recipe':openRecipe(id||null,b.dataset.name||'',b.dataset.ret||S.screen);break;
-    case 'video':log('video_opened',S.recipe&&S.recipe.dish?S.recipe.id:null);break;
+    case 'video':{
+      if(S.videoLoading)break;
+      S.videoLoading=true;S.videoError='';S.videoResults=[];S.videoId=null;render();
+      try{
+        const res=await fetch('/api/youtube-search?q='+encodeURIComponent(S.recipe.name+' recipe'));
+        const data=await res.json().catch(()=>({}));
+        if(!res.ok)throw new Error(data.error||'Could not find recipe videos.');
+        S.videoResults=data.items||[];
+        if(!S.videoResults.length)S.videoError='No embeddable videos found. Try opening YouTube to search manually.';
+        else S.videoId=S.videoResults[0].id;
+        log('video_opened',S.recipe&&S.recipe.dish?S.recipe.id:null,{count:S.videoResults.length});
+      }catch(err){S.videoError=err.message==='not_configured'?'YouTube search is not configured yet.':err.message||'Could not load videos. Please try again.'}
+      S.videoLoading=false;render();break;
+    }
+    case 'playvideo':S.videoId=id;render();break;
+    case 'closevideo':S.videoId=null;render();break;
     case 'report':log('report_problem',S.recipe&&S.recipe.dish?S.recipe.id:null);break;
     case 'fav':{const r=S.recipe,now=!(S.ud[r.id]||{}).favorite;if(await setUD(r.id,r.name,{favorite:now})){log('favorited',r.dish?r.id:null);toast(now?'Saved to favourites':'Removed from favourites');render()}break}
     case 'ai':askAI();break;
