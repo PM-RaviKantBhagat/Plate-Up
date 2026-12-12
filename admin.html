@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlateUp admin</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--bg:#FBF8F1;--card:#fff;--ink:#1B2433;--muted:#635E53;--line:#E9E2D4;--teal:#136F63;--mint:#DDF2EC;--leaf:#6BAF5C;--slate:#5B7DB1;--slatet:#EBF1FF;--grey:#9A9488}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;margin:0;letter-spacing:-.02em}
+button{font:inherit;cursor:pointer;border:0}
+main{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:"Plus Jakarta Sans";font-weight:800;color:var(--teal);font-size:20px}
+.tag{background:var(--teal);color:#fff;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}
+.sp{flex:1}
+.btn{min-height:40px;padding:0 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600;color:var(--ink)}
+.btn.pri{background:var(--teal);color:#fff;border-color:var(--teal)}
+.head{margin:22px 0 18px}
+.head h1{font-size:34px;line-height:1.1}
+.head p{color:var(--muted);margin:6px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 24px -8px rgba(27,36,51,.08)}
+.kpi .n{font-family:"Plus Jakarta Sans";font-weight:800;font-size:34px;line-height:1.1}
+.kpi .l{color:var(--muted);font-size:13px;font-weight:600}
+.kpi .s{color:var(--muted);font-size:12px;margin-top:4px}
+.kpi.hero{background:var(--teal);color:#fff;border-color:var(--teal)}
+.kpi.hero .l,.kpi.hero .s{color:#d6eee9}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;margin-top:12px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card h2{font-size:17px;margin-bottom:12px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:160px;border-bottom:1px solid var(--line)}
+.chart div{flex:1;background:var(--mint);border-radius:4px 4px 0 0;position:relative;min-height:2px}
+.chart div.on{background:var(--teal)}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px}
+.rows{display:flex;flex-direction:column;gap:9px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;align-items:center;gap:10px;font-size:14px}
+.row .bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.row .bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.row b{text-align:right;font-weight:700}
+.row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{color:var(--muted);font-size:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--muted);font-weight:600;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;background:var(--slatet);color:#224778}
+.pill.g{background:#E6F4EE;color:#0E5309}
+.note{color:var(--muted);font-size:12px;margin-top:14px}
+.gate{max-width:420px;margin:12vh auto;text-align:center}
+.gate .card{text-align:left;display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.gate input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;background:var(--bg)}
+.err{color:#224778;font-weight:600;font-size:13px;min-height:18px}
+</style>
+</head>
+<body>
+<main id="app"><p class="empty" style="text-align:center;margin-top:20vh">Loading admin…</p></main>
+<script>
+{
+const sb=window.supabase.createClient('https://ctiwgbsvsuceqcvwhdmv.supabase.co','sb_publishable_GXY8bYXlaconML1lJKxovQ_I7O9trEd',{auth:{persistSession:true,autoRefreshToken:true}});
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let regionNames;try{regionNames=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
+const cname=c=>{if(!c)return'Unknown';try{return regionNames?regionNames.of(c):c}catch(e){return c}};
+const fmtDate=d=>d?new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'—';
+const fmtAgo=d=>{if(!d)return'—';const m=(Date.now()-new Date(d))/6e4;if(m<60)return Math.max(1,Math.round(m))+' min ago';const h=m/60;if(h<24)return Math.round(h)+' h ago';return Math.round(h/24)+' d ago'};
+
+function gate(msg){
+  app.innerHTML=`<div class="gate"><div class="brand">🍽️ PlateUp <span class="tag">Admin</span></div>
+  <form class="card" id="f"><h1 style="font-size:24px">Admin sign-in</h1>
+  <input id="e" type="email" placeholder="Admin email" autocomplete="email">
+  <input id="p" type="password" placeholder="Password" autocomplete="current-password">
+  <p class="err">${esc(msg||'')}</p>
+  <button class="btn pri" style="min-height:48px">Sign in</button>
+  <button class="btn" type="button" id="g">Continue with Google</button>
+  <a href="/" style="color:var(--teal);font-size:13px">← Back to PlateUp</a></form></div>`;
+  document.getElementById('f').onsubmit=async ev=>{ev.preventDefault();const {error}=await sb.auth.signInWithPassword({email:e.value.trim(),password:p.value});if(error)gate(/invalid login/i.test(error.message)?'Wrong email or password.':error.message)};
+  document.getElementById('g').onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/admin.html'}});if(error)gate(/not enabled|Unsupported/i.test(error.message)?'Google sign-in is not switched on yet. Use email.':error.message)};
+}
+function bars(list,label,max){
+  if(!list.length)return'<p class="empty">No location data yet. It fills in as people open the app.</p>';
+  return`<div class="rows">${list.map(x=>`<div class="row"><span title="${esc(label(x))}">${esc(label(x))}</span><div class="bar"><i style="width:${Math.max(4,x.users/max*100)}%"></i></div><b>${x.users}</b></div>`).join('')}</div>`;
+}
+async function load(){
+  app.innerHTML='<p class="empty" style="text-align:center;margin-top:20vh">Loading numbers…</p>';
+  const {data:s,error}=await sb.rpc('admin_stats');
+  if(error){
+    if(/not authorized/i.test(error.message)){app.innerHTML=`<div class="gate"><div class="brand">🍽️ PlateUp <span class="tag">Admin</span></div><div class="card"><h1 style="font-size:22px">This account isn't an admin</h1><p class="empty">Sign in with the PlateUp owner account to see the dashboard.</p><button class="btn" id="so">Sign out</button></div></div>`;document.getElementById('so').onclick=()=>sb.auth.signOut();return}
+    app.innerHTML=`<p class="empty" style="text-align:center;margin-top:20vh">Couldn't load stats: ${esc(error.message)} <button class="btn" id="rt">Retry</button></p>`;document.getElementById('rt').onclick=load;return;
+  }
+  const days=s.signups_by_day||[],dmax=Math.max(1,...days.map(d=>d.users)),d30=days.reduce((a,d)=>a+d.users,0);
+  const countries=s.by_country||[],cities=s.by_city||[],prov=s.by_provider||[];
+  const cmax=Math.max(1,...countries.map(x=>x.users)),tmax=Math.max(1,...cities.map(x=>x.users)),pmax=Math.max(1,...prov.map(x=>x.users));
+  const known=s.total_users-s.unknown_location;
+  const top=countries[0];
+  app.innerHTML=`
+  <div class="top"><div class="brand">🍽️ PlateUp <span class="tag">Admin</span></div><div class="sp"></div>
+  <button class="btn" id="rf">Refresh</button><button class="btn" id="so">Sign out</button></div>
+  <div class="head"><h1>${s.total_users} ${s.total_users===1?'person uses':'people use'} PlateUp${top?`, most from ${esc(cname(top.country))}`:''}</h1>
+  <p>${s.new_7d} new this week · ${s.active_7d} active in the last 7 days · updated ${new Date(s.generated_at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</p></div>
+  <div class="kpis">
+    <div class="card kpi hero"><div class="l">Total users</div><div class="n">${s.total_users}</div><div class="s">${s.new_30d} joined in the last 30 days</div></div>
+    <div class="card kpi"><div class="l">New this week</div><div class="n">${s.new_7d}</div><div class="s">Signed up in the last 7 days</div></div>
+    <div class="card kpi"><div class="l">Active (7 days)</div><div class="n">${s.active_7d}</div><div class="s">Opened the app this week</div></div>
+    <div class="card kpi"><div class="l">Countries</div><div class="n">${countries.length}</div><div class="s">${known} of ${s.total_users} users located</div></div>
+    <div class="card kpi"><div class="l">Saved a kitchen</div><div class="n">${s.with_kitchen}</div><div class="s">${s.avg_kitchen_items?`Avg ${s.avg_kitchen_items} items each`:'No kitchens yet'}</div></div>
+  </div>
+  <div class="grid">
+    <section class="card"><h2>Sign-ups, last 30 days <span class="empty" style="font-weight:500;font-size:13px">· ${d30} total</span></h2>
+      <div class="chart">${days.map(d=>`<div class="${d.users?'on':''}" style="height:${d.users/dmax*100}%" title="${esc(fmtDate(d.day))}: ${d.users}"></div>`).join('')}</div>
+      <div class="axis"><span>${esc(fmtDate(days[0]&&days[0].day))}</span><span>Today</span></div></section>
+    <section class="card"><h2>Users by country</h2>${bars(countries,x=>cname(x.country),cmax)}</section>
+    <section class="card"><h2>Top cities</h2>${bars(cities,x=>[x.city,x.region&&x.region.length>3?x.region:'',x.country].filter(Boolean).join(', '),tmax)}</section>
+    <section class="card"><h2>How they sign in</h2>${bars(prov,x=>x.provider==='google'?'Google':x.provider==='email'?'Email & password':x.provider,pmax)}</section>
+  </div>
+  <section class="card" style="margin-top:12px"><h2>Latest users</h2><div class="scroll"><table>
+    <thead><tr><th>Name</th><th>Email</th><th>Sign-in</th><th>Location</th><th>Joined</th><th>Last seen</th><th>Visits</th><th>Kitchen</th></tr></thead>
+    <tbody>${(s.recent_users||[]).map(u=>`<tr><td>${esc(u.name||'—')}</td><td>${esc(u.email||'—')}</td><td><span class="pill ${u.provider==='google'?'g':''}">${u.provider==='google'?'Google':'Email'}</span></td><td>${esc([u.city,u.country&&cname(u.country)].filter(Boolean).join(', ')||'Unknown')}</td><td>${esc(fmtDate(u.joined))}</td><td>${esc(fmtAgo(u.last_seen))}</td><td>${u.visits}</td><td>${u.kitchen_items} items</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">Location is approximate (city level, from the visitor's network) and is recorded when someone opens the app. Users who haven't opened it since this was added show as Unknown. Only admins can see this page.</p></section>`;
+  document.getElementById('rf').onclick=load;
+  document.getElementById('so').onclick=()=>sb.auth.signOut();
+}
+let cur=null;
+sb.auth.onAuthStateChange((ev,sess)=>{const u=sess&&sess.user;if(u){if(!cur||cur!==u.id){cur=u.id;setTimeout(load,0)}}else{cur=null;gate()}});
+}
+</script>
+</body>
+</html>

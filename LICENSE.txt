@@ -1,0 +1,5 @@
+PlateUp
+Copyright (c) 2026 Ravi Kant Bhagat, Firstbeam Labs. All rights reserved.
+
+This software, its design, content and code are the property of Ravi Kant Bhagat (Firstbeam Labs).
+No part of it may be copied, modified, distributed or used commercially without prior written permission.
