@@ -21,7 +21,7 @@ const root=$('#screen');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const anonId=(()=>{let a=store.get('pu_anon',null);if(!a){a='g-'+Math.random().toString(36).slice(2,12);store.set('pu_anon',a)}return a})();
 let MOODS=[],ING=[],DISHES=[],IB={},DB={},MB={},ALIAS={},dataLoaded=false,installEvt=null;
-const S={screen:'boot',user:null,guest:false,prefs:{},kitchen:[],draft:[],hint:'',saveErr:'',saving:false,session:null,showHidden:false,showSkipped:false,pick:null,authMode:'in',authMsg:'',authOk:false,authBusy:false,bootErr:false,meal:mealNow(),cuisine:'all',recipe:null,ret:'home',cook:null,ob:null,ud:{},plan:null,aiBusy:false,aiMsg:''};
+const S={screen:'boot',user:null,guest:false,prefs:{},kitchen:[],draft:[],hint:'',saveErr:'',saving:false,session:null,showHidden:false,showSkipped:false,pick:null,authMode:'in',authMsg:'',authOk:false,authBusy:false,bootErr:false,meal:mealNow(),cuisine:'all',recipe:null,ret:'home',cook:null,ob:null,ud:{},plan:null,aiBusy:false,aiMsg:'',videoResults:[],videoLoading:false,videoError:'',videoId:null};
 
 // ---------- data ----------
 async function loadData(){
@@ -200,7 +200,10 @@ recipe:()=>{const r=S.recipe,d=r.dish,ud=S.ud[r.id]||{},m=d?match(d,S.kitchen):n
 ${d?`<section class="rsec"><h2>Ingredients</h2>${ingChips(d)}<p class="pantry-short">Plus everyday pantry basics.</p>${m.missing.length?`<p class="grab-note">📝 <span><strong>Grab:</strong> ${esc(m.missing.join(', '))}</span></p>`:''}</section>`:r.ai?`<section class="rsec"><h2>Ingredients</h2><div class="chips">${r.ai.uses.map(x=>`<span class="ingredient owned">${esc(x)} ✓</span>`).join('')}${r.ai.also_need.map(x=>`<span class="ingredient missing">${esc(x)}</span>`).join('')}</div><p class="pantry-short">Plus everyday pantry basics.</p></section>`:''}
 <p class="allergy">⚠️ <span>Always check every ingredient for allergies and dietary needs before you cook.</span></p>
 ${steps.length?`<section class="rsec"><h2>Steps</h2><ol class="steps">${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></section>`:`<div class="empty-state"><big>🎬</big>We don't have written steps for this one yet. Watch a video to cook it.</div>`}
-<div class="row-btns"><a class="sec-button yt" href="${yt(r.name)}" target="_blank" rel="noopener" data-act="video">${ic('play')} Watch on YouTube</a><button class="sec-button ${ud.favorite?'on':''}" data-act="fav">${ic('heart')} ${ud.favorite?'Saved':'Save'}</button></div>
+<div class="row-btns"><button class="sec-button yt" data-act="video" ${S.videoLoading?'disabled':''}>${ic('play')} ${S.videoLoading?'Finding videos…':'Watch recipe video'}</button><button class="sec-button ${ud.favorite?'on':''}" data-act="fav">${ic('heart')} ${ud.favorite?'Saved':'Save'}</button></div>
+${S.videoError?'<p class="hint" role="status">'+esc(S.videoError)+'</p>':''}
+${S.videoId?'<section class="rsec video-player" aria-label="Recipe video"><div class="video-head"><h2>Now playing</h2><button class="text-button" data-act="closevideo">Back to recipe</button></div><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(S.videoId)+'?autoplay=1&rel=0" title="Recipe video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div></section>':''}
+${S.videoResults.length?'<section class="rsec"><h2>Recipe videos</h2><div class="video-results">'+S.videoResults.map(v=>'<button class="video-result '+(S.videoId===v.id?'active':'')+'" data-act="playvideo" data-id="'+esc(v.id)+'"><img src="'+esc(v.thumbnail)+'" alt="" loading="lazy"><span><strong>'+esc(v.title)+'</strong><small>'+esc(v.channel)+'</small></span>'+ic('play')+'</button>').join('')+'</div><a class="report" href="'+yt(r.name)+'" target="_blank" rel="noopener">See more on YouTube ↗</a></section>':''}
 <a class="report" href="mailto:ravikantbhagat997@gmail.com?subject=${encodeURIComponent('PlateUp: problem with '+r.name)}&body=${encodeURIComponent('Recipe: '+r.name+' ('+(r.id||'custom')+')\nWhat is wrong:\n')}" data-act="report">Report a problem with this recipe</a>
 ${dock(steps.length?`<button class="primary-button" data-act="cookstart">👩‍🍳 Start cooking</button>`:`<a class="primary-button" href="${yt(r.name)}" target="_blank" rel="noopener" style="text-decoration:none">${ic('play')} Find a video</a>`)}`},
 cook:()=>{const c=S.cook,r=S.recipe,steps=r.dish?r.dish.steps:r.ai.steps;
@@ -432,7 +435,22 @@ document.addEventListener('click',async e=>{
     case 'reroll':pickOne();break;
     case 'tosummary':go('summary');break;
     case 'recipe':openRecipe(id||null,b.dataset.name||'',b.dataset.ret||S.screen);break;
-    case 'video':log('video_opened',S.recipe&&S.recipe.dish?S.recipe.id:null);break;
+    case 'video':{
+      if(S.videoLoading)break;
+      S.videoLoading=true;S.videoError='';S.videoResults=[];S.videoId=null;render();
+      try{
+        const res=await fetch('/api/youtube-search?q='+encodeURIComponent(S.recipe.name+' recipe'));
+        const data=await res.json().catch(()=>({}));
+        if(!res.ok)throw new Error(data.error||'Could not find recipe videos.');
+        S.videoResults=data.items||[];
+        if(!S.videoResults.length)S.videoError='No embeddable videos found. Try opening YouTube to search manually.';
+        else S.videoId=S.videoResults[0].id;
+        log('video_opened',S.recipe&&S.recipe.dish?S.recipe.id:null,{count:S.videoResults.length});
+      }catch(err){S.videoError=err.message==='not_configured'?'YouTube search is not configured yet.':err.message||'Could not load videos. Please try again.'}
+      S.videoLoading=false;render();break;
+    }
+    case 'playvideo':S.videoId=id;render();break;
+    case 'closevideo':S.videoId=null;render();break;
     case 'report':log('report_problem',S.recipe&&S.recipe.dish?S.recipe.id:null);break;
     case 'fav':{const r=S.recipe,now=!(S.ud[r.id]||{}).favorite;if(await setUD(r.id,r.name,{favorite:now})){log('favorited',r.dish?r.id:null);toast(now?'Saved to favourites':'Removed from favourites');render()}break}
     case 'ai':askAI();break;
