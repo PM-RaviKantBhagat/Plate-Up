@@ -9,6 +9,8 @@ const NONVEG=new Set(['chicken','fish','beef','pork','lamb','prawns','bacon','sa
 const EGGY=new Set(['eggs','mayonnaise']);
 const DIETS=[['veg','🥦','Vegetarian','No meat, fish or eggs'],['egg','🥚','Eggetarian','Vegetarian plus eggs'],['nonveg','🍗','Non-vegetarian','Everything']];
 const STARTER=['onion','tomato','potato','garlic','ginger','eggs','paneer','chicken','rice','atta','pasta','bread','curd','milk','spinach','capsicum'];
+const AI_ON=false; // switch on once ANTHROPIC_API_KEY is set in Supabase
+const DECK_MAX=15;
 const DAYS=['MON','TUE','WED','THU','FRI','SAT','SUN'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
@@ -164,20 +166,21 @@ ${installEvt?'<button class="install" data-act="install">📲 Install PlateUp on
 <div class="home-footer">${ic('sparkles')}<span>A good dinner starts with what you have.</span></div><div class="home-bottom"><span>YOUR KITCHEN. YOUR CALL.</span><span>✦</span></div>${COPY}${S.guest?'':'<p class="legal"><button class="text-button danger" style="margin:0 auto;font-size:12px" data-act="delask">Delete my account</button></p>'}`},
 kitchen:()=>`${back('My Kitchen','home')}<div class="page-heading"><h1>Good things<br>in your kitchen.</h1><p>Add what you bought this week, or paste your grocery list.</p></div>
 <div class="input-box"><textarea id="addin" aria-label="Type an ingredient or paste your grocery list" placeholder="e.g. 1 kg potatoes, paneer, aubergine, courgette…"></textarea><button class="add-button" aria-label="Add ingredients" data-act="addings">${ic('plus')}</button></div>${S.hint?`<p class="hint" role="status">${esc(S.hint)}</p>`:''}
+<div class="input-box single" style="margin-top:12px"><input id="ksearch" type="search" aria-label="Search ingredients" placeholder="🔍 Search ingredients" value="${esc(S.ksearch||'')}"></div>
 <div class="selected-heading"><h2>Selected <span>· ${S.draft.length} item${S.draft.length===1?'':'s'}</span></h2></div>
 <div class="chips selected-chips">${S.draft.map(k=>`<button class="ingredient owned removable" data-act="rm" data-id="${esc(k.id)}" aria-label="Remove ${esc(kname(k))}">${esc(kname(k))}${ic('x')}</button>`).join('')}${S.draft.length?'':'<p class="muted-text">Your kitchen is a fresh slate. Add a few favourites below.</p>'}</div>
-${CATS.map(([c,e,n])=>`<section class="category"><h2>${e} ${n}</h2><div class="chips">${ING.filter(i=>i.category===c).map(i=>{const on=has(S.draft,i.id);return`<button class="ingredient toggle ${on?'owned':'off'}" aria-pressed="${on}" data-act="toggle" data-id="${esc(i.id)}">${on?'✓ ':''}${esc(i.name)}</button>`}).join('')}</div></section>`).join('')}
+${CATS.map(([c,e,n])=>{const q=(S.ksearch||'').trim().toLowerCase();const list=ING.filter(i=>i.category===c&&(!q||i.name.toLowerCase().includes(q)||(i.aliases||[]).some(a=>a.includes(q)))).sort((a,b)=>q?0:(STARTER.includes(b.id)-STARTER.includes(a.id)));return list.length?`<section class="category"><h2>${e} ${n}</h2><div class="chips">${list.map(i=>{const on=has(S.draft,i.id);return`<button class="ingredient toggle ${on?'owned':'off'}" aria-pressed="${on}" data-act="toggle" data-id="${esc(i.id)}">${on?'✓ ':''}${esc(i.name)}</button>`}).join('')}</div></section>`:''}).join('')||'<p class="muted-text" style="margin-top:16px">No ingredient by that name. Type it in the box above to add it anyway.</p>'}
 <p class="pantry-note">Always assumed: salt, pepper, oil, sugar, vinegar, everyday spices, dried herbs, stock cubes, green chilli, coriander, curry leaves, mustard seeds and chilli flakes.</p>
 <button class="clear-button" data-act="clear">Clear kitchen</button>
 ${dock(`${S.saveErr?`<p class="err" role="alert">${esc(S.saveErr)}</p>`:''}<button class="primary-button" data-act="save" ${S.saving?'disabled':''}>${S.saving?'Saving…':`Save kitchen ${ic('check')}`}</button>`)}`,
 matches:()=>{const L=lineup(S.session.moodId),n=rows().length,cu=[...new Set(pool(S.session.moodId).map(d=>d.cuisine))].sort((a,b)=>pool(S.session.moodId).filter(d=>d.cuisine===b).length-pool(S.session.moodId).filter(d=>d.cuisine===a).length).slice(0,14);return`${back('Your Matches','home')}<div class="page-heading">${moodChip()}<h1>Here's what<br>you can make<span class="teal-text">.</span></h1><p>${n} ${S.kitchen.length?`dish${n===1?'':'es'}, best matches first. Tap one for the recipe.`:`dish${n===1?'':'es'}. Add your kitchen to sort them by what you have.`}</p></div>
 <div class="chip-row" role="group" aria-label="Cuisine">${['all',...cu].map(c=>`<button class="fchip ${S.cuisine===c?'on':''}" data-act="cuisine" data-id="${esc(c)}">${c==='all'?'All cuisines':esc(c)}</button>`).join('')}</div>
 <div class="match-list">${rows().map(r=>{const d=dishFor(r),m=d?match(d,S.kitchen):null;return`<button class="dish-row" data-act="recipe" data-id="${esc(r.dishId||'')}" data-name="${esc(nameFor(r))}"><span class="dish-emoji">${esc(d?.emoji??'🍽️')}</span><div class="dish-copy"><h3>${esc(nameFor(r))}</h3><p>${!d?'Added by you':`<span class="meta">${esc(d.cuisine)}${d.time?' · '+mins(d.time):''}</span>${S.kitchen.length?' · '+(m.missing.length?esc('Missing: '+m.missing.slice(0,3).join(', ')+(m.missing.length>3?'…':'')):'All in your kitchen'):''}`}</p></div>${badge(r)}</button>`}).join('')}</div>
-${!L.visible.length?'<div class="empty-card">Nothing here is at least half in your kitchen. Show the hidden dishes, try another cuisine, or let the AI chef invent something below.</div>':''}
+${!L.visible.length?'<div class="empty-card">Nothing here is at least half in your kitchen. Show the hidden dishes, or try another cuisine.</div>':''}
 ${L.hidden.length?`<button class="hidden-toggle" data-act="hidden">${L.hidden.length} dish${L.hidden.length===1?'':'es'} ${S.showHidden?'shown':'hidden (you have less than half)'} <strong>· ${S.showHidden?'Hide':'Show'}</strong></button>`:''}
-<div class="ai-card"><p><strong>✨ Nothing feels right?</strong> Our AI chef can invent a dinner from exactly what's in your kitchen.</p>${S.aiMsg?`<p class="err" role="alert">${esc(S.aiMsg)}</p>`:''}<button class="primary-button" data-act="ai" ${S.aiBusy?'disabled':''}>${S.aiBusy?'Cooking up an idea…':'✨ Make me something'}</button></div>
+${AI_ON?`<div class="ai-card"><p><strong>✨ Nothing feels right?</strong> Our AI chef can invent a dinner from exactly what's in your kitchen.</p>${S.aiMsg?`<p class="err" role="alert">${esc(S.aiMsg)}</p>`:''}<button class="primary-button" data-act="ai" ${S.aiBusy?'disabled':''}>${S.aiBusy?'Cooking up an idea…':'✨ Make me something'}</button></div>`:''}
 <div class="add-dish-section"><h2>Have something else in mind?</h2><div class="input-box single"><input id="ownin" maxlength="60" aria-label="Add your own dish" placeholder="Add your own dish"><button class="add-button" aria-label="Add dish" data-act="own">${ic('plus')}</button></div><p class="muted-text">Your favourites deserve a spot, too.</p></div>
-${dock(`<button class="primary-button" data-act="start" ${n?'':'disabled'}>Start swiping ${ic('arrow-right')}</button>`)}`},
+${dock(`<button class="primary-button" data-act="start" ${n?'':'disabled'}>Swipe your top ${Math.min(n,DECK_MAX)} ${ic('arrow-right')}</button>`)}`},
 recipe:()=>{const r=S.recipe,d=r.dish,ud=S.ud[r.id]||{},m=d?match(d,S.kitchen):null;
   const steps=d?d.steps:r.ai?r.ai.steps:[];
   return`${back(r.ai?'AI recipe':'Recipe',S.ret)}<div class="recipe-hero">${r.ai?'<span class="ai-label">✨ MADE BY AI · CHECK BEFORE COOKING</span>':''}<div class="pick-emoji">${esc(r.emoji)}</div><h1>${esc(r.name)}</h1>
@@ -271,6 +274,7 @@ function bindDrag(){
   const end=()=>{if(!on)return;on=false;if(dx>100)decide('tonight');else if(dx<-100)decide('later');else if(dy<-100&&Math.abs(dx)<80)decide('skip');else{c.classList.remove('drag');c.style.transform='none';Object.values(st).forEach(s=>s.style.opacity=0)}};
   c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
 }
+document.addEventListener('input',e=>{if(e.target.id==='ksearch'){S.ksearch=e.target.value;const pos=e.target.selectionStart;render();const k=$('#ksearch');if(k){k.focus();k.setSelectionRange(pos,pos)}}});
 document.addEventListener('keydown',e=>{
   if(S.screen==='deck'){const k={ArrowRight:'tonight',ArrowLeft:'later',ArrowUp:'skip'}[e.key];if(k){e.preventDefault();decide(k)}}
   if(S.screen==='cook'&&!S.cook.done){if(e.key==='ArrowRight'){e.preventDefault();$('[data-act=cooknext]')&&$('[data-act=cooknext]').click()}if(e.key==='ArrowLeft'&&S.cook.i>0){e.preventDefault();$('[data-act=cookprev]').click()}}
@@ -285,7 +289,7 @@ function addIngs(){
   parts.forEach(p=>{const iid=resolve(p);
     if(iid){if(!has(S.draft,iid)){S.draft.push({id:uid(),ingredientId:iid,customName:null});added++}}
     else if(!S.draft.some(k=>k.customName&&k.customName.toLowerCase()===p.toLowerCase())){S.draft.push({id:uid(),ingredientId:null,customName:p.charAt(0).toUpperCase()+p.slice(1)});custom++}});
-  S.hint=(added||custom)?`Added ${added+custom}.`+(custom?` ${custom} not in our recipe list yet, but the AI chef can still use ${custom===1?'it':'them'}.`:''):'These items are already in your kitchen.';
+  S.hint=(added||custom)?`Added ${added+custom}.`+(custom?` ${custom} not in our recipe list yet, so ${custom===1?"it won't":"they won't"} count toward matches.`:''):'These items are already in your kitchen.';
   render();$('#addin').focus();
 }
 function addOwn(){const v=$('#ownin').value.trim();if(!v)return;addRow(null,v);render();$('#ownin').focus()}
@@ -380,7 +384,7 @@ document.addEventListener('click',async e=>{
       if(error){S.authBusy=false;S.authMsg=/admin/i.test(error.message)?'The owner account can\'t be deleted from the app.':friendly(error);render();break}
       startMsg='Your account and data have been deleted.';await sb.auth.signOut({scope:'local'});break}
     case 'google':{S.authBusy=true;S.authMsg='';render();const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});if(error){S.authBusy=false;S.authMsg=friendly(error);render()}break}
-    case 'edit':S.draft=S.kitchen.map(k=>({...k}));S.hint='';S.saveErr='';go('kitchen');break;
+    case 'edit':S.draft=S.kitchen.map(k=>({...k}));S.hint='';S.saveErr='';S.ksearch='';go('kitchen');break;
     case 'home':home();break;
     case 'toggle':S.draft=has(S.draft,id)?S.draft.filter(k=>k.ingredientId!==id):[...S.draft,{id:uid(),ingredientId:id,customName:null}];render();break;
     case 'rm':S.draft=S.draft.filter(k=>k.id!==id);render();break;
@@ -394,7 +398,7 @@ document.addEventListener('click',async e=>{
     case 'cuisine':S.cuisine=id;rebuildRows();render();break;
     case 'hidden':S.showHidden=!S.showHidden;rebuildRows();render();break;
     case 'own':addOwn();break;
-    case 'start':rows().forEach(r=>r.decision=null);log('swipe_started',null,{n:rows().length});go('deck');break;
+    case 'start':{const own=rows().filter(r=>!r.dishId),dishes=rows().filter(r=>r.dishId);S.session.rows=[...own,...dishes.slice(0,DECK_MAX-own.length)].slice(0,Math.max(DECK_MAX,own.length));S.session.rows.forEach((r,i)=>{r.decision=null;r.position=i});log('swipe_started',null,{n:rows().length});go('deck');break}
     case 'decide':decide(b.dataset.d);break;
     case 'skipped':S.showSkipped=!S.showSkipped;render();break;
     case 'summary':if(by('tonight').length){S.pick=null;pickOne()}else{rows().forEach(r=>{if(r.decision!=='skip')r.decision=null});if(!pending().length)rows().forEach(r=>r.decision=null);go('deck')}break;
