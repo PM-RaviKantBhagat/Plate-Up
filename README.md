@@ -5,8 +5,8 @@ Meal planner for breakfast, lunch and dinner: pick a goal (Quick, Healthy, Comfo
 © 2026 Ravi Kant Bhagat · Firstbeam Labs. All rights reserved. See `LICENSE.txt`.
 
 ## Live
-- App: https://plateup-three.vercel.app
-- Admin dashboard: https://plateup-three.vercel.app/admin.html (owner account only)
+- App: https://plateup.online (also https://plateup-three.vercel.app)
+- Admin dashboard: https://plateup.online/admin.html (owner account only)
 
 ## Stack
 - Static single-page app (`index.html`), installable as a PWA (`manifest.json`, `sw.js`)

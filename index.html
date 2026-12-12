@@ -706,7 +706,7 @@ async function askAI(){
   S.aiBusy=true;S.aiMsg='';render();
   try{
     const {data:{session}}=await sb.auth.getSession();
-    const r=await fetch(SB_URL+'/functions/v1/ai-recipe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(session&&session.access_token||'')},body:JSON.stringify({ingredients:names,mood:S.session&&S.session.moodId,diet:prefs().diet||'nonveg'})});
+    const r=await fetch(SB_URL+'/functions/v1/ai-recipe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(session&&session.access_token||'')},body:JSON.stringify({ingredients:names,mood:S.session&&S.session.moodId,meal:S.meal,diet:prefs().diet||'nonveg'})});
     const j=await r.json().catch(()=>({}));
     S.aiBusy=false;
     if(!r.ok){S.aiMsg=j.error==='not_configured'?'The AI chef is coming very soon. Try a recipe above for now.':j.error==='limit'?`You've used today's ${j.limit} AI recipes. Come back tomorrow!`:j.error==='signin'?'Please sign in again to use the AI chef.':"The AI chef couldn't think of something right now. Try again in a minute.";render();return}
