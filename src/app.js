@@ -21,7 +21,7 @@ const root=$('#screen');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const anonId=(()=>{let a=store.get('pu_anon',null);if(!a){a='g-'+Math.random().toString(36).slice(2,12);store.set('pu_anon',a)}return a})();
 let MOODS=[],ING=[],DISHES=[],IB={},DB={},MB={},ALIAS={},dataLoaded=false,installEvt=null;
-const S={screen:'boot',user:null,guest:false,prefs:{},kitchen:[],draft:[],hint:'',saveErr:'',saving:false,session:null,showHidden:false,showSkipped:false,pick:null,authMode:'in',authMsg:'',authOk:false,authBusy:false,bootErr:false,meal:mealNow(),cuisine:'all',recipe:null,ret:'home',cook:null,ob:null,ud:{},plan:null,aiBusy:false,aiMsg:'',videoResults:[],videoLoading:false,videoError:'',videoId:null};
+const S={screen:'boot',user:null,guest:false,prefs:{},kitchen:[],draft:[],hint:'',saveErr:'',saving:false,session:null,showHidden:false,showSkipped:false,pick:null,authMode:'in',authMsg:'',authOk:false,authBusy:false,bootErr:false,bootMsg:'',meal:mealNow(),cuisine:'all',recipe:null,ret:'home',cook:null,ob:null,ud:{},plan:null,aiBusy:false,aiMsg:'',videoResults:[],videoLoading:false,videoError:'',videoId:null};
 
 // ---------- data ----------
 async function loadData(){
@@ -130,7 +130,7 @@ function parseTimer(s){const h=s.match(/(\d+(?:\.\d+)?|½|1½)\s*(?:to\s*\d+\s*)
 
 // ---------- views ----------
 const V={
-boot:()=>S.bootErr?`<div class="burst-emoji">🍽️</div><p class="muted-text">Couldn't load dishes. Check your connection.</p><button class="text-button" data-act="retry">Retry</button>`:`<div class="brand"><span class="brand-icon">🍽️</span> PlateUp</div><div class="skel"><i></i><i></i><i></i><i></i></div>`,
+boot:()=>S.bootErr?`<div class="burst-emoji">🍽️</div><p class="muted-text">${esc(S.bootMsg||"Couldn't load dishes. Check your connection.")}</p><button class="text-button" data-act="retry">Retry</button>`:`<div class="brand"><span class="brand-icon">🍽️</span> PlateUp</div><div class="skel"><i></i><i></i><i></i><i></i></div>`,
 auth:()=>`<div class="brand"><span class="brand-icon">🍽️</span> PlateUp</div>
 <div class="home-intro"><div class="eyebrow">BREAKFAST · LUNCH · DINNER</div><h1>What should<br>I cook today<span class="teal-text">?</span></h1><p>${S.authMode==='up'?'Create an account to save your kitchen, favourites and meal plans.':'Pick your goal. We suggest meals, what to buy, and walk you through cooking, step by step.'}</p></div>
 <form class="auth-card" id="authf" novalidate>
@@ -487,23 +487,24 @@ function recordVisit(){if(S.guest)return;fetch('/api/geo').then(r=>r.ok?r.json()
 async function enter(u){
   S.user=u;resetState();S.bootErr=false;S.authMsg='';S.authBusy=false;
   if(u&&!hasConsent(u)){go('consent');return}
-  go('boot');const me=u?u.id:'guest';
+  S.bootMsg='';go('boot');const me=u?u.id:'guest';
+  const waitFor=(task,label)=>Promise.race([task,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+' timed out. Please retry.')),15000))]);
   try{
-    if(!dataLoaded)await loadData();
+    if(!dataLoaded)await waitFor(loadData(),'Recipe data');
     loadPrefs();
     if(u){ // carry a guest kitchen over to a new account
-      await loadKitchen();
+      await waitFor(loadKitchen(),'Kitchen data');
       const gk=store.get('pu_guest_kitchen',[]);
       if(!S.kitchen.length&&gk.length){try{await saveKitchen(gk.map(k=>({...k,id:uid()})))}catch(x){}store.set('pu_guest_kitchen',[])}
       const gp=store.get('pu_guest_prefs',{});
       if(!prefs().onboarded&&gp.onboarded){await savePrefs({diet:gp.diet,goal:gp.goal,meals:gp.meals,onboarded:true})}
-      await loadUD();
-    }else await loadKitchen();
+      await waitFor(loadUD(),'Saved recipe data');
+    }else await waitFor(loadKitchen(),'Kitchen data');
     if(me!==(S.user?S.user.id:'guest'))return;
     log('app_open');
     if(!prefs().onboarded){S.ob={step:0,diet:null,goal:null,meals:['lunch','dinner']};S.draft=S.kitchen.map(k=>({...k}));go('onboard')}else go('home');
     recordVisit();
-  }catch(e){S.bootErr=true;render()}
+  }catch(e){S.bootErr=true;S.bootMsg=String(e&&e.message||'Could not connect to the recipe database. Please retry.');render()}
 }
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(S.screen==='home')render()});
 window.addEventListener('appinstalled',()=>{installEvt=null;if(S.screen==='home')render()});
