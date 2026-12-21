@@ -123,7 +123,7 @@ const TERMS_V=1;
 const LEGAL=`<a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms</a>`;
 const hasConsent=u=>{const m=u&&u.user_metadata||{};return m.adult===true&&Number(m.terms_v)>=TERMS_V};
 const dock=h=>`<div class="dock">${h}</div>`;
-let toastT;function toast(msg){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;document.querySelectorAll('.toast').forEach(x=>x.remove());document.body.appendChild(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),2600)}
+let toastT;function toast(msg){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;document.querySelectorAll('.toast').forEach(x=>x.remove());document.body.appendChild(t);clearTimeout(toastT);toastT=setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),200)},2600)}
 function needAccount(what){toast(`Create a free account to ${what}.`)}
 function parseTimer(s){const h=s.match(/(\d+(?:\.\d+)?|½|1½)\s*(?:to\s*\d+\s*)?hours?/i);if(h){const v=h[1]==='½'?.5:h[1]==='1½'?1.5:parseFloat(h[1]);return Math.round(v*60)}const m=s.match(/(\d+)\s*(?:to\s*(\d+)\s*)?(?:minutes?|mins?)\b/i);return m?parseInt(m[2]||m[1],10):0}
 
@@ -254,8 +254,10 @@ deleteacct:()=>`${back('Delete account','home')}<div class="page-heading"><h1>De
 <button class="text-button" data-act="home">Keep my account</button></div>`
 };
 let tick;
-function render(){root.className=`screen screen-${S.screen}`;root.innerHTML=V[S.screen]();if(S.screen==='deck')bindDrag();clearInterval(tick);if(S.screen==='cook'&&S.cook&&S.cook.timer)tick=setInterval(timerTick,500)}
-function go(s){S.screen=s;window.scrollTo(0,0);root.style.animation='none';void root.offsetWidth;root.style.animation='';render()}
+function render(){root.className=`screen screen-${S.screen}`;root.innerHTML=V[S.screen]();markJust();if(S.screen==='deck')bindDrag();clearInterval(tick);if(S.screen==='cook'&&S.cook&&S.cook.timer)tick=setInterval(timerTick,500)}
+let enterT;function go(s){S.screen=s;window.scrollTo(0,0);root.style.animation='none';void root.offsetWidth;root.style.animation='';root.dataset.enter='1';clearTimeout(enterT);enterT=setTimeout(()=>{delete root.dataset.enter},650);render()}
+let obT;function obNext(n){clearTimeout(obT);obT=setTimeout(()=>{S.ob.step=n;go(S.screen)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:180)}
+let justTap=null;function markJust(){if(!justTap)return;const{a,id}=justTap;justTap=null;if(root.dataset.enter)return;const el=[...root.querySelectorAll(`[data-act="${a}"]`)].find(x=>x.dataset.id===id);if(el){el.classList.remove('just');void el.offsetWidth;el.classList.add('just')}}
 function home(){S.session=null;S.pick=null;S.showSkipped=false;S.aiMsg='';go('home')}
 function pickOne(){const t=by('tonight').filter(r=>r!==S.pick);const pool2=t.length?t:by('tonight');S.pick=pool2[Math.floor(Math.random()*pool2.length)];go('pick')}
 function openRecipe(id,name,ret){
@@ -276,18 +278,30 @@ function timerTick(){const c=S.cook;if(!c||!c.timer)return;const left=Math.max(0
 let busy=false;
 function decide(dir){
   if(busy)return;const r=pending()[0];if(!r)return;busy=true;
-  const c=$('#deck .top-card');
-  const tx={tonight:'translate(600px,40px) rotate(33deg)',later:'translate(-600px,40px) rotate(-33deg)',skip:'translate(0,-900px)'}[dir];
-  if(c){c.classList.remove('drag');c.classList.add('flying');c.style.transform=tx}
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const c=$('#deck .top-card'),nx=$('#deck .swipe-card:not(.top-card):nth-last-child(2)');
+  const tx={tonight:'translate(130%,30px) rotate(24deg)',later:'translate(-130%,30px) rotate(-24deg)',skip:'translate(0,-120%) rotate(-3deg)'}[dir];
+  if(c){c.classList.remove('drag','snap');c.classList.add('flying');c.style.transform=tx}
+  if(nx){nx.classList.remove('snap');nx.style.transform='none'}
   if(dir==='tonight')log('tonight_chosen',r.dishId);
-  setTimeout(()=>{r.decision=dir;busy=false;pending().length?render():go('summary')},matchMedia('(prefers-reduced-motion: reduce)').matches?0:220);
+  setTimeout(()=>{r.decision=dir;busy=false;pending().length?render():go('summary')},rm?0:240);
 }
 function bindDrag(){
-  const c=$('#deck .top-card');if(!c)return;let sx,sy,dx=0,dy=0,on=false;
+  const c=$('#deck .top-card');if(!c)return;let sx,sy,dx=0,dy=0,on=false,lx=0,lt=0,vx=0,vy=0,ly=0;
+  const nx=$('#deck .swipe-card:not(.top-card):nth-last-child(2)'),nxBase=nx?nx.style.transform:'';
   const st={r:c.querySelector('.tonight-stamp'),l:c.querySelector('.later-stamp'),u:c.querySelector('.nope-stamp')};
-  c.addEventListener('pointerdown',e=>{if(busy)return;on=true;sx=e.clientX;sy=e.clientY;dx=dy=0;c.setPointerCapture(e.pointerId);c.classList.add('drag')});
-  c.addEventListener('pointermove',e=>{if(!on)return;dx=e.clientX-sx;dy=e.clientY-sy;c.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/18}deg)`;st.r.style.opacity=Math.min(Math.max(dx,0)/100,1);st.l.style.opacity=Math.min(Math.max(-dx,0)/100,1);st.u.style.opacity=Math.abs(dx)<80?Math.min(Math.max(-dy,0)/100,1):0});
-  const end=()=>{if(!on)return;on=false;if(dx>100)decide('tonight');else if(dx<-100)decide('later');else if(dy<-100&&Math.abs(dx)<80)decide('skip');else{c.classList.remove('drag');c.style.transform='none';Object.values(st).forEach(s=>s.style.opacity=0)}};
+  const follow=p=>{if(nx)nx.style.transform=`translateY(${13*(1-p)}px) scale(${.95+.05*p})`};
+  c.addEventListener('pointerdown',e=>{if(busy||on)return;on=true;sx=e.clientX;sy=e.clientY;dx=dy=vx=vy=0;lx=sx;ly=sy;lt=performance.now();c.setPointerCapture(e.pointerId);c.classList.remove('snap');c.classList.add('drag');if(nx){nx.classList.remove('snap');nx.style.transition='none'}});
+  c.addEventListener('pointermove',e=>{if(!on)return;dx=e.clientX-sx;dy=e.clientY-sy;const now=performance.now(),dt=Math.max(now-lt,1);vx=.8*((e.clientX-lx)/dt)+.2*vx;vy=.8*((e.clientY-ly)/dt)+.2*vy;lx=e.clientX;ly=e.clientY;lt=now;
+    const ddy=dy>0?dy*.35:dy;c.style.transform=`translate(${dx}px,${ddy}px) rotate(${dx/16}deg)`;
+    const pr=Math.min(Math.max(dx,0)/100,1),pl=Math.min(Math.max(-dx,0)/100,1),pu=Math.abs(dx)<80?Math.min(Math.max(-dy,0)/100,1):0;
+    st.r.style.opacity=pr;st.l.style.opacity=pl;st.u.style.opacity=pu;
+    st.r.style.scale=.8+.2*pr;st.l.style.scale=.8+.2*pl;st.u.style.scale=.8+.2*pu;
+    follow(Math.min(Math.hypot(dx,dy)/140,1))});
+  const end=()=>{if(!on)return;on=false;if(nx)nx.style.transition='';
+    const fast=Math.abs(vx)>.55&&Math.abs(dx)>30,up=vy<-.55&&dy<-30&&Math.abs(dx)<80;
+    if(dx>100||(fast&&dx>0))decide('tonight');else if(dx<-100||(fast&&dx<0))decide('later');else if((dy<-100&&Math.abs(dx)<80)||up)decide('skip');
+    else{c.classList.remove('drag');c.classList.add('snap');c.style.transform='none';if(nx){nx.classList.add('snap');nx.style.transform=nxBase}Object.values(st).forEach(s=>{s.style.opacity=0;s.style.scale=''})}};
   c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
 }
 document.addEventListener('input',e=>{if(e.target.id==='ksearch'){S.ksearch=e.target.value;const pos=e.target.selectionStart;render();const k=$('#ksearch');if(k){k.focus();k.setSelectionRange(pos,pos)}}});
@@ -383,7 +397,7 @@ document.addEventListener('submit',async e=>{
 
 // ---------- clicks ----------
 document.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;if(id!==undefined)justTap={a,id};
   switch(a){
     case 'retry':enter(S.user);break;
     case 'authmode':S.authMode=S.authMode==='up'?'in':'up';S.authMsg='';S.authOk=false;render();break;
@@ -396,12 +410,12 @@ document.addEventListener('click',async e=>{
       S.authBusy=false;if(error){S.authMsg=friendly(error);render();break}
       enter(data.user);break}
     case 'prefs':S.ob={step:0,diet:prefs().diet,goal:prefs().goal,meals:(prefs().meals||['lunch','dinner']).slice(),edit:true};S.draft=S.kitchen.map(k=>({...k}));go('onboard');break;
-    case 'obdiet':S.ob.diet=id;S.ob.step=1;render();window.scrollTo(0,0);break;
-    case 'obgoal':S.ob.goal=id;S.ob.step=2;render();window.scrollTo(0,0);break;
+    case 'obdiet':S.ob.diet=id;render();obNext(1);break;
+    case 'obgoal':S.ob.goal=id;render();obNext(2);break;
     case 'obmeal':S.ob.meals=S.ob.meals.includes(id)?S.ob.meals.filter(x=>x!==id):[...S.ob.meals,id];render();break;
-    case 'obmeals':if(S.ob.edit){S.saving=true;render();await savePrefs({diet:S.ob.diet,goal:S.ob.goal,meals:S.ob.meals,onboarded:true});S.saving=false;toast('Preferences saved');home();break}S.ob.step=3;render();window.scrollTo(0,0);break;
-    case 'obback':S.ob.step=S.ob.step===4?3:Math.max(0,S.ob.step-1);render();break;
-    case 'obhave':S.ob.step=4;render();window.scrollTo(0,0);break;
+    case 'obmeals':if(S.ob.edit){S.saving=true;render();await savePrefs({diet:S.ob.diet,goal:S.ob.goal,meals:S.ob.meals,onboarded:true});S.saving=false;toast('Preferences saved');home();break}S.ob.step=3;go(S.screen);break;
+    case 'obback':S.ob.step=S.ob.step===4?3:Math.max(0,S.ob.step-1);go(S.screen);break;
+    case 'obhave':S.ob.step=4;go(S.screen);break;
     case 'obplan':{S.saving=true;render();try{await savePrefs({diet:S.ob.diet,goal:S.ob.goal,meals:S.ob.meals,onboarded:true});log('onboarded',null,{diet:S.ob.diet,goal:S.ob.goal,path:'plan'})}catch(x){}S.saving=false;
       S.planCfg={goal:S.ob.goal,len:7,meals:S.ob.meals.slice()};const p=makePlan(S.planCfg.goal,7,S.planCfg.meals);if(p){S.plan=p;log('plan_created',null,{goal:p.goal,len:7,from:'onboarding'});S.planRet='home';go('plan')}else home();break}
     case 'obdone':S.saving=true;render();try{await savePrefs({diet:S.ob.diet,goal:S.ob.goal,meals:S.ob.meals,onboarded:true});if(S.draft.length)await saveKitchen(S.draft);log('onboarded',null,{diet:S.ob.diet,goal:S.ob.goal,path:'kitchen'});if(S.draft.length)log('kitchen_saved')}catch(x){}S.saving=false;home();break;
