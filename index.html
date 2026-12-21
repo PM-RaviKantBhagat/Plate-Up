@@ -383,14 +383,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 
 /* lists cascade in when a screen opens (only on navigation, not on every re-render) */
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-[data-enter] :is(.mood-list,.match-list,.choice-list,.quick-links,.steps,.plan-list,.shop-list)>*,
+[data-enter] :is(.mood-list,.match-list,.choice-list,.quick-links,.steps,.rx-steps,.rx-stats,.plan-list,.shop-list)>*,
 [data-enter] :is(.home-intro,.page-heading,.kitchen-card,.meal-seg,.seg){animation:rise 340ms var(--ease-out) both}
-[data-enter] :is(.mood-list,.match-list,.choice-list,.quick-links,.steps)>:nth-child(1){animation-delay:40ms}
-[data-enter] :is(.mood-list,.match-list,.choice-list,.quick-links,.steps)>:nth-child(2){animation-delay:85ms}
-[data-enter] :is(.mood-list,.match-list,.choice-list,.quick-links,.steps)>:nth-child(3){animation-delay:125ms}
-[data-enter] :is(.mood-list,.match-list,.choice-list,.quick-links,.steps)>:nth-child(4){animation-delay:160ms}
-[data-enter] :is(.mood-list,.match-list,.choice-list,.quick-links,.steps)>:nth-child(5){animation-delay:190ms}
-[data-enter] :is(.mood-list,.match-list,.choice-list,.quick-links,.steps)>:nth-child(n+6){animation-delay:215ms}
+[data-enter] :is(.mood-list,.match-list,.choice-list,.quick-links,.steps,.rx-steps,.rx-stats)>:nth-child(1){animation-delay:40ms}
+[data-enter] :is(.mood-list,.match-list,.choice-list,.quick-links,.steps,.rx-steps,.rx-stats)>:nth-child(2){animation-delay:85ms}
+[data-enter] :is(.mood-list,.match-list,.choice-list,.quick-links,.steps,.rx-steps,.rx-stats)>:nth-child(3){animation-delay:125ms}
+[data-enter] :is(.mood-list,.match-list,.choice-list,.quick-links,.steps,.rx-steps,.rx-stats)>:nth-child(4){animation-delay:160ms}
+[data-enter] :is(.mood-list,.match-list,.choice-list,.quick-links,.steps,.rx-steps,.rx-stats)>:nth-child(5){animation-delay:190ms}
+[data-enter] :is(.mood-list,.match-list,.choice-list,.quick-links,.steps,.rx-steps,.rx-stats)>:nth-child(n+6){animation-delay:215ms}
 [data-enter] .kitchen-card{animation-delay:30ms}
 
 /* press feedback on everything tappable */
@@ -446,6 +446,104 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
   .screen{animation:screen-in 160ms ease both!important}
   .toast{animation:none!important}
 }
+/* ---- Recipe page ---- */
+.rx-hero{text-align:center;padding:4px 0 2px}
+.rx-plate{width:148px;height:148px;margin:6px auto 14px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 42%,#fff 0 52%,var(--mint) 53% 100%);
+  box-shadow:0 18px 40px -18px rgba(19,111,99,.45),inset 0 0 0 1px rgba(19,111,99,.08)}
+.rx-emoji{font-size:76px;line-height:1;display:block;animation:rx-float 4s ease-in-out infinite}
+@keyframes rx-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+.rx-hero .eyebrow{color:var(--primary)}
+.rx-hero h1{font-size:28px;font-weight:800;letter-spacing:-.8px;line-height:1.2;margin-top:6px}
+.rx-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:20px}
+.rx-stats div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 6px;text-align:center;display:grid;gap:1px}
+.rx-stats b{font-size:17px;font-weight:400}
+.rx-stats strong{font-size:13px;font-family:var(--font-heading)}
+.rx-stats span{font-size:10px;color:var(--muted-foreground)}
+.rx-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.rx-head h2{margin-bottom:10px}
+.rx-have{font-size:12px;color:var(--primary);font-weight:600}
+.rx-bar{height:6px;border-radius:9px;background:var(--muted);overflow:hidden;margin:0 0 12px}
+.rx-bar i{display:block;height:100%;background:var(--primary);border-radius:9px;animation:rx-grow 700ms var(--ease-out,ease) both .15s;transform-origin:left}
+@keyframes rx-grow{from{transform:scaleX(0)}}
+.rx-ings{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rx-ings li{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:9px 10px;font-size:13px;font-weight:500;min-width:0}
+.rx-ings li>span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rx-ings small{font-size:10px;color:oklch(0.5 0.14 45);font-weight:600;white-space:nowrap}
+.rx-ings li.need{border-style:dashed}
+.rx-dot{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:800;border:1.5px solid var(--border);color:#fff}
+.have .rx-dot,.got .rx-dot{background:var(--primary);border-color:var(--primary)}
+.rx-steps{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.rx-steps li{display:flex;gap:14px;position:relative;padding-bottom:14px}
+.rx-steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:linear-gradient(var(--mint),var(--border));border-radius:2px}
+.rx-num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;box-shadow:0 0 0 4px var(--mint)}
+.rx-step{flex:1;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.rx-act{font-size:20px;line-height:1.3}
+.rx-step p{font-size:14px;line-height:1.65;margin:0}
+mark.ing{background:none;color:var(--primary);font-weight:700;padding:0}
+.tchip{display:inline-block;background:oklch(0.96 0.04 85);color:oklch(0.42 0.09 70);border-radius:7px;padding:0 6px;font-weight:700;font-size:.92em;white-space:nowrap}
+.pb-sub{display:block;font-size:11px;font-weight:500;opacity:.8;margin-top:1px}
+.primary-button:has(.pb-sub){flex-direction:column;gap:0;line-height:1.25}
+
+/* ---- Cook mode ---- */
+.screen-cook{display:flex;flex-direction:column;min-height:100dvh;background:linear-gradient(180deg,var(--mint) 0,var(--background) 46%)}
+.ck-header{margin-bottom:6px}
+.ck-voice{font-size:19px}
+.ck-voice.on{background:var(--primary)!important;color:#fff}
+.ck-prog{display:flex;gap:5px;margin:2px 0 16px}
+.ck-prog i{flex:1;height:5px;border-radius:9px;background:rgba(19,111,99,.15);overflow:hidden;position:relative}
+.ck-prog i.on{background:var(--primary)}
+.ck-prog i.cur::after{content:"";position:absolute;inset:0;background:var(--primary);transform-origin:left;animation:rx-grow 500ms var(--ease-out,ease) both}
+.ck-stage{flex:1;display:flex;flex-direction:column;gap:14px;touch-action:pan-y}
+.ck-card{background:var(--card);border-radius:24px;padding:24px 22px 22px;box-shadow:0 20px 44px -24px rgba(19,111,99,.35),0 1px 0 rgba(0,0,0,.03);border:1px solid rgba(19,111,99,.08)}
+.ck-icon{width:58px;height:58px;border-radius:18px;background:var(--mint);display:grid;place-items:center;font-size:30px;margin-bottom:14px}
+.ck-card .eyebrow{color:var(--primary);font-size:11px}
+.ck-text{font-family:var(--font-heading);font-size:25px;line-height:1.42;font-weight:700;letter-spacing:-.4px;margin:8px 0 0}
+.ck-text .tchip{font-size:.8em;vertical-align:2px}
+.ck-title{font-size:24px;font-weight:800;letter-spacing:-.5px;margin-top:6px}
+.ck-sub{font-size:13px;color:var(--muted-foreground);margin:4px 0 14px}
+.ck-uses{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px dashed var(--border)}
+.ck-uses span{font-size:11px;color:var(--muted-foreground);font-weight:600;margin-right:2px}
+.ck-uses em{font-style:normal;font-size:12px;font-weight:600;background:var(--mint);color:var(--primary);border-radius:100px;padding:5px 10px}
+.ck-gather{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ck-gather button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--border);background:var(--card);border-radius:14px;padding:12px;font-size:14px;font-weight:600;color:var(--foreground);transition:background-color 200ms ease,border-color 200ms ease,transform 160ms var(--ease-out,ease)}
+.ck-gather button:active{transform:scale(.98)}
+.ck-gather button small{margin-left:auto;font-size:10px;font-weight:600;color:oklch(0.5 0.14 45)}
+.ck-gather button.got{background:var(--mint);border-color:var(--primary)}
+.ck-gather button.got .rx-dot{animation:pop 300ms var(--ease-spring,ease)}
+.ck-tbtn{margin-top:18px;width:100%;min-height:50px;border-radius:14px;border:1.5px solid oklch(0.85 0.08 80);background:oklch(0.97 0.035 85);color:oklch(0.4 0.09 70);font-weight:700;font-size:15px;transition:transform 160ms var(--ease-out,ease)}
+.ck-tbtn:active{transform:scale(.97)}
+.ck-timer{margin-top:18px;display:flex;align-items:center;gap:16px;background:oklch(0.97 0.035 85);border-radius:18px;padding:12px 16px}
+.ck-timer svg{width:84px;height:84px;transform:rotate(-90deg);flex:none}
+.ck-timer circle{fill:none;stroke-width:10}
+.ck-timer .trk{stroke:oklch(0.9 0.05 85)}
+.ck-timer .arc{stroke:oklch(0.62 0.14 60);stroke-linecap:round;transition:stroke-dashoffset 500ms linear}
+.ck-tread{display:grid;gap:2px}
+.ck-tread b{font-family:var(--font-heading);font-size:34px;font-variant-numeric:tabular-nums;line-height:1}
+.ck-tread .text-button{justify-self:start;padding:0;min-height:30px;font-size:13px;color:var(--primary)}
+.ck-timer.done{background:var(--mint);animation:ck-ring 900ms ease-in-out 3}
+.ck-timer.done .arc{stroke:var(--primary)}
+@keyframes ck-ring{0%,100%{transform:none}20%{transform:rotate(-1.5deg)}40%{transform:rotate(1.5deg)}60%{transform:rotate(-1deg)}80%{transform:rotate(1deg)}}
+.ck-pill{display:flex;align-items:center;gap:8px;margin:0 auto 12px;background:var(--foreground);color:var(--background);border-radius:100px;padding:8px 14px;font-size:13px;box-shadow:var(--ant-shadow-2)}
+.ck-pill b{font-variant-numeric:tabular-nums}
+.ck-pill span{opacity:.7;font-size:11px}
+.ck-pill.done{background:var(--primary);animation:pop 400ms var(--ease-spring,ease) 3}
+.ck-next{padding:4px 6px;opacity:.75}
+.ck-next span{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted-foreground)}
+.ck-next p{font-size:13px;line-height:1.55;margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ck-nav{margin-top:16px}
+/* direction-aware step change */
+@keyframes ck-in-next{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes ck-in-prev{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.ck-stage.in-next{animation:ck-in-next 300ms var(--ease-out,ease) both}
+.ck-stage.in-prev{animation:ck-in-prev 300ms var(--ease-out,ease) both}
+/* finish */
+.rate button{display:grid;gap:2px;place-items:center}
+.rate small{font-size:11px;font-weight:600;color:var(--muted-foreground)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}
+.confetti i{position:absolute;left:var(--x);top:-12px;width:8px;height:13px;border-radius:2px;background:var(--c);transform:rotate(var(--r));animation:fall 1.6s cubic-bezier(.25,.7,.4,1) var(--d) forwards;opacity:0}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(var(--r))}100%{opacity:0;transform:translateY(85vh) rotate(calc(var(--r) + 540deg))}}
+@media (prefers-reduced-motion:reduce){.rx-emoji,.confetti{animation:none;display:none}.rx-emoji{display:block}}
 </style>
 </head>
 <body>
@@ -580,6 +678,27 @@ let toastT;function toast(msg){const t=document.createElement('div');t.className
 function needAccount(what){toast(`Create a free account to ${what}.`)}
 function parseTimer(s){const h=s.match(/(\d+(?:\.\d+)?|½|1½)\s*(?:to\s*\d+\s*)?hours?/i);if(h){const v=h[1]==='½'?.5:h[1]==='1½'?1.5:parseFloat(h[1]);return Math.round(v*60)}const m=s.match(/(\d+)\s*(?:to\s*(\d+)\s*)?(?:minutes?|mins?)\b/i);return m?parseInt(m[2]||m[1],10):0}
 
+
+// ---------- recipe helpers ----------
+const escRe=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function recIngs(r){if(r.dish)return r.dish.ings.map(i=>{const x=IB[i]||{name:i,aliases:[]};return{id:i,name:x.name,terms:[x.name,...(x.aliases||[])].map(t=>t.toLowerCase()),have:has(S.kitchen,i)}});
+  if(r.ai)return[...r.ai.uses.map(n=>({name:n,have:true})),...r.ai.also_need.map(n=>({name:n,have:false}))].map(x=>({...x,terms:[x.name.toLowerCase()]}));return[]}
+function mentions(t,x){const l=t.toLowerCase();return x.terms.some(w=>w.length>2&&new RegExp(`\\b${escRe(w)}(e?s)?\\b`).test(l))}
+const TIME_RE=/\b(?:about |around )?\d+(?:\.\d+)?(?:\s*(?:to|-|–)\s*\d+)?\s*(?:minutes?|mins?|hours?|hrs?|seconds?|secs?)\b/gi;
+function hl(t,r){let h=esc(t);const terms=[...new Set(recIngs(r).flatMap(x=>x.terms).filter(w=>w.length>2))].sort((a,b)=>b.length-a.length);
+  if(terms.length){const re=new RegExp(`\\b(${terms.map(w=>escRe(esc(w))).join('|')})(e?s)?\\b`,'gi');h=h.replace(re,'<mark class="ing">$&</mark>')}
+  return h.replace(TIME_RE,'<span class="tchip">⏱ $&</span>')}
+const ACTS=[[/\b(rinse|wash|drain|soak)/i,'💧'],[/\b(blend|grind|pur[eé]e|mash)/i,'🌀'],[/\b(chop|slice|dice|grate|cut|mince|peel)/i,'🔪'],[/\b(bake|roast|grill|toast|oven)/i,'♨️'],[/\b(boil|simmer|pressure|steam|poach)/i,'🫕'],[/\b(fry|saut[eé]|temper|heat|warm|sear|cook|brown|melt|bubble)/i,'🍳'],[/\b(add|season|pour|build|layer|assemble|fill|stuff|slide|roll|wrap|coat|dip)/i,'🥣'],[/\b(whisk|mix|stir|knead|combine|beat|toss|fold|spread)/i,'🥄'],[/\b(marinate|(?<!the )rest\b|set aside|chill|refrigerate|leave)/i,'⏳'],[/\b(serve|garnish|finish|top|sprinkle|plate)/i,'✨']];
+function actIcon(t){let best=null,bi=1e9;for(const[re,e]of ACTS){const m=t.match(re);if(m&&m.index<bi){bi=m.index;best=e}}return best||'👩‍🍳'}
+function level(r){const n=(r.dish?r.dish.steps:r.ai?r.ai.steps:[]).length,t=r.time||0;return t>45||n>=6?['🔥','Involved']:t<=20&&n<=4?['🌱','Easy']:['👍','Medium']}
+let speakOk='speechSynthesis' in window;
+function say(t){if(!speakOk)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-IN';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+function cookAfter(){const c=S.cook;if(!c||c.done)return;const steps=S.recipe.dish?S.recipe.dish.steps:S.recipe.ai.steps;
+  if(c.voice&&c.spoke!==c.i){c.spoke=c.i;say(c.i<0?'Gather your ingredients. '+recIngs(S.recipe).map(x=>x.name).join(', '):`Step ${c.i+1}. ${steps[c.i]}`)}
+  const st=$('.ck-stage');if(!st)return;let sx=null,sy=0;
+  st.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;sx=e.clientX;sy=e.clientY});
+  st.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3){const b=$(`[data-act=${dx<0?'cooknext':'cookprev'}]`);b&&b.click()}});
+}
 // ---------- views ----------
 const V={
 boot:()=>S.bootErr?`<div class="burst-emoji">🍽️</div><p class="muted-text">Couldn't load dishes. Check your connection.</p><button class="text-button" data-act="retry">Retry</button>`:`<div class="brand"><span class="brand-icon">🍽️</span> PlateUp</div><div class="skel"><i></i><i></i><i></i><i></i></div>`,
@@ -647,27 +766,36 @@ ${AI_ON?`<div class="ai-card"><p><strong>✨ Nothing feels right?</strong> Our A
 <div class="add-dish-section"><h2>Have something else in mind?</h2><div class="input-box single"><input id="ownin" maxlength="60" aria-label="Add your own dish" placeholder="Add your own dish"><button class="add-button" aria-label="Add dish" data-act="own">${ic('plus')}</button></div><p class="muted-text">Your favourites deserve a spot, too.</p></div>
 ${dock(`<button class="primary-button" data-act="start" ${n?'':'disabled'}>Swipe your top ${Math.min(n,DECK_MAX)} ${ic('arrow-right')}</button>`)}`},
 recipe:()=>{const r=S.recipe,d=r.dish,ud=S.ud[r.id]||{},m=d?match(d,S.kitchen):null;
-  const steps=d?d.steps:r.ai?r.ai.steps:[];
-  return`${back(r.ai?'AI recipe':'Recipe','goback')}<div class="recipe-hero">${r.ai?'<span class="ai-label">✨ MADE BY AI · CHECK BEFORE COOKING</span>':''}<div class="pick-emoji">${esc(r.emoji)}</div><h1>${esc(r.name)}</h1>
-<div class="recipe-meta">${r.cuisine?`<span>${esc(r.cuisine)}</span>`:''}${r.time?`<span>⏱ ${mins(r.time)}</span>`:''}${d&&S.kitchen.length?`<span>You have ${m.have} of ${m.total}</span>`:''}${ud.cooked_count?`<span>Cooked ${ud.cooked_count}×</span>`:''}</div></div>
-${d?`<section class="rsec"><h2>Ingredients</h2>${ingChips(d)}<p class="pantry-short">Plus everyday pantry basics.</p>${m.missing.length?`<p class="grab-note">📝 <span><strong>Grab:</strong> ${esc(m.missing.join(', '))}</span></p>`:''}</section>`:r.ai?`<section class="rsec"><h2>Ingredients</h2><div class="chips">${r.ai.uses.map(x=>`<span class="ingredient owned">${esc(x)} ✓</span>`).join('')}${r.ai.also_need.map(x=>`<span class="ingredient missing">${esc(x)}</span>`).join('')}</div><p class="pantry-short">Plus everyday pantry basics.</p></section>`:''}
+  const steps=d?d.steps:r.ai?r.ai.steps:[];const ings=recIngs(r);const have=ings.filter(x=>x.have).length;
+  return`${back(r.ai?'AI recipe':'Recipe','goback')}<div class="rx-hero">${r.ai?'<span class="ai-label">✨ MADE BY AI · CHECK BEFORE COOKING</span>':''}<div class="rx-plate"><span class="rx-emoji">${esc(r.emoji)}</span></div><div class="eyebrow">${esc((r.cuisine||'Home style').toUpperCase())}${ud.cooked_count?` · COOKED ${ud.cooked_count}×`:''}</div><h1>${esc(r.name)}</h1></div>
+<div class="rx-stats">${r.time?`<div><b>⏱</b><strong>${mins(r.time)}</strong><span>Total time</span></div>`:''}<div><b>🥘</b><strong>${steps.length||'–'}</strong><span>Steps</span></div><div><b>🧺</b><strong>${ings.length||'–'}</strong><span>Ingredients</span></div><div><b>${level(r)[0]}</b><strong>${level(r)[1]}</strong><span>Level</span></div></div>
+${ings.length?`<section class="rsec"><div class="rx-head"><h2>Ingredients</h2>${S.kitchen.length||r.ai?`<span class="rx-have">${have} of ${ings.length} at home</span>`:''}</div>${S.kitchen.length||r.ai?`<div class="rx-bar"><i style="width:${Math.round(have/ings.length*100)}%"></i></div>`:''}
+<ul class="rx-ings">${ings.map(x=>`<li class="${x.have?'have':'need'}"><span class="rx-dot">${x.have?'✓':''}</span><span>${esc(x.name)}</span>${x.have?'':'<small>To buy</small>'}</li>`).join('')}</ul><p class="pantry-short">Plus everyday pantry basics like salt, oil and spices.</p></section>`:''}
 <p class="allergy">⚠️ <span>Always check every ingredient for allergies and dietary needs before you cook.</span></p>
-${steps.length?`<section class="rsec"><h2>Steps</h2><ol class="steps">${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></section>`:`<div class="empty-state"><big>🎬</big>We don't have written steps for this one yet. Watch a video to cook it.</div>`}
+${steps.length?`<section class="rsec"><div class="rx-head"><h2>Method</h2><span class="rx-have">${steps.length} steps</span></div><ol class="rx-steps">${steps.map((t,i)=>`<li><span class="rx-num">${i+1}</span><div class="rx-step"><span class="rx-act">${actIcon(t)}</span><p>${hl(t,r)}</p></div></li>`).join('')}</ol></section>`:`<div class="empty-state"><big>🎬</big>We don't have written steps for this one yet. Watch a video to cook it.</div>`}
 <div class="row-btns"><button class="sec-button yt" data-act="video" ${S.videoLoading?'disabled':''}>${ic('play')} ${S.videoLoading?'Finding videos…':'Watch recipe video'}</button><button class="sec-button ${ud.favorite?'on':''}" data-act="fav">${ic('heart')} ${ud.favorite?'Saved':'Save'}</button></div>
 ${S.videoError?'<p class="hint" role="status">'+esc(S.videoError)+'</p>':''}
 ${S.videoId?'<section class="rsec video-player" aria-label="Recipe video"><div class="video-head"><h2>Now playing</h2><button class="text-button" data-act="closevideo">Back to recipe</button></div><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(S.videoId)+'?autoplay=1&rel=0" title="Recipe video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div></section>':''}
 ${S.videoResults.length?'<section class="rsec"><h2>Recipe videos</h2><div class="video-results">'+S.videoResults.map(v=>'<button class="video-result '+(S.videoId===v.id?'active':'')+'" data-act="playvideo" data-id="'+esc(v.id)+'"><img src="'+esc(v.thumbnail)+'" alt="" loading="lazy"><span><strong>'+esc(v.title)+'</strong><small>'+esc(v.channel)+'</small></span>'+ic('play')+'</button>').join('')+'</div><a class="report" href="'+yt(r.name)+'" target="_blank" rel="noopener">See more on YouTube ↗</a></section>':''}
 <a class="report" href="mailto:ravikantbhagat997@gmail.com?subject=${encodeURIComponent('PlateUp: problem with '+r.name)}&body=${encodeURIComponent('Recipe: '+r.name+' ('+(r.id||'custom')+')\nWhat is wrong:\n')}" data-act="report">Report a problem with this recipe</a>
-${dock(steps.length?`<button class="primary-button" data-act="cookstart">👩‍🍳 Start cooking</button>`:`<button class="primary-button" data-act="video" ${S.videoLoading?'disabled':''}>${ic('play')} ${S.videoLoading?'Finding videos…':'Find a recipe video'}</button>`)}`},
-cook:()=>{const c=S.cook,r=S.recipe,steps=r.dish?r.dish.steps:r.ai.steps;
-  if(c.done)return`<div class="summary-brand">🍽️ PlateUp</div><div class="celebration"><div class="burst-emoji">${esc(r.emoji)}</div><h1>You cooked it!</h1><p>How did ${esc(r.name)} turn out?</p></div><div class="rate"><button data-act="rate" data-v="1" class="${c.rating===1?'on':''}" aria-label="Loved it">😋</button><button data-act="rate" data-v="-1" class="${c.rating===-1?'on':''}" aria-label="Not great">😕</button></div><p class="muted-text" style="text-align:center">Your rating helps us pick better dinners for you.</p>${dock(`<button class="primary-button" data-act="cookfinish">Done ${ic('check')}</button>`)}`;
-  const s=steps[c.i],t=parseTimer(s),left=c.timer?Math.max(0,Math.ceil((c.timer.end-Date.now())/1000)):null;
-  return`<header class="screen-header"><button class="icon-button" aria-label="Leave cook mode" data-act="cookexit">${ic('x')}</button><span>${esc(r.name)}</span><span class="header-spacer"></span></header>
-<div class="cook-step"><div class="eyebrow">STEP ${c.i+1} OF ${steps.length}</div><p>${esc(s)}</p>
-${c.timer?`<div class="timer ${left===0?'done':''}" role="timer" aria-live="polite"><span>⏱</span><b id="tleft">${left===0?'Time!':`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`}</b><button class="sec-button" style="min-height:40px;padding:0 14px" data-act="timerstop">${left===0?'OK':'Stop'}</button></div>`:t?`<button class="sec-button" data-act="timer" data-m="${t}">⏱ Start ${t} min timer</button>`:''}</div>
-<div class="cook-dots">${steps.map((_,i)=>`<i class="${i<=c.i?'on':''}"></i>`).join('')}</div>
-<div class="cook-nav" style="margin-top:18px"><button class="sec-button" data-act="cookprev" ${c.i===0?'disabled':''}>${ic('arrow-left')} Back</button><button class="primary-button" data-act="cooknext">${c.i===steps.length-1?`I'm done 🎉`:`Next step ${ic('arrow-right')}`}</button></div>
-<p class="deck-hint" style="margin-top:14px">Screen stays on while you cook.</p>`},
+${dock(steps.length?`<button class="primary-button" data-act="cookstart">👩‍🍳 Start cooking <small class="pb-sub">${steps.length} steps · hands-free</small></button>`:`<button class="primary-button" data-act="video" ${S.videoLoading?'disabled':''}>${ic('play')} ${S.videoLoading?'Finding videos…':'Find a recipe video'}</button>`)}`},
+cook:()=>{const c=S.cook,r=S.recipe,steps=r.dish?r.dish.steps:r.ai.steps,n=steps.length,ings=recIngs(r);
+  if(c.done){const conf=c.confetti?(c.confetti=false,`<div class="confetti" aria-hidden="true">${Array.from({length:28},(_,i)=>`<i style="--x:${(i*37%100)}%;--d:${(i%7)*60}ms;--r:${(i*53%360)}deg;--c:${['#136f63','#f2b84b','#e8735a','#7fb77e','#6c8fd6'][i%5]}"></i>`).join('')}</div>`):'';
+    return`${conf}<div class="summary-brand">🍽️ PlateUp</div><div class="celebration"><div class="burst-emoji">${esc(r.emoji)}</div><h1>You cooked it!</h1><p>${esc(r.name)} · ${n} steps done${c.started?` in ${Math.max(1,Math.round((Date.now()-c.started)/60000))} min`:''}</p></div><p class="muted-text" style="text-align:center;margin-bottom:12px">How did it turn out?</p><div class="rate"><button data-act="rate" data-v="1" class="${c.rating===1?'on':''}" aria-label="Loved it">😋<small>Loved it</small></button><button data-act="rate" data-v="-1" class="${c.rating===-1?'on':''}" aria-label="Not great">😕<small>Not great</small></button></div><p class="muted-text" style="text-align:center">Your rating helps us suggest better meals for you.</p>${dock(`<button class="primary-button" data-act="cookfinish">Done ${ic('check')}</button>`)}`}
+  const anim=c.anim?` in-${c.anim}`:'';c.anim=null;
+  const seg=`<div class="ck-prog" aria-hidden="true">${ings.length?`<i class="${c.i>=0?'on':'cur'}"></i>`:''}${steps.map((_,i)=>`<i class="${i<c.i?'on':i===c.i?'cur':''}"></i>`).join('')}</div>`;
+  const left=c.timer?Math.max(0,Math.ceil((c.timer.end-Date.now())/1000)):null,fmt=v=>`${Math.floor(v/60)}:${String(v%60).padStart(2,'0')}`;
+  const head=`<header class="screen-header ck-header"><button class="icon-button" aria-label="Leave cook mode" data-act="cookexit">${ic('x')}</button><span>${esc(r.name)}</span><button class="icon-button ck-voice ${c.voice?'on':''}" aria-pressed="${!!c.voice}" aria-label="Read steps aloud" data-act="cookvoice">${c.voice?'🔊':'🔈'}</button></header>${seg}`;
+  const pill=c.timer&&c.timer.step!==c.i?`<button class="ck-pill ${left===0?'done':''}" data-act="cookgoto" data-id="${c.timer.step}">⏱ <b id="tleft">${left===0?'Time!':fmt(left)}</b><span>Step ${c.timer.step+1} timer</span></button>`:'';
+  if(c.i<0)return`${head}${pill}<div class="ck-stage${anim}"><div class="ck-card"><div class="ck-icon">🧺</div><div class="eyebrow">GET READY</div><h2 class="ck-title">Gather everything first</h2><p class="ck-sub">Tap each item as you put it on the counter.</p><ul class="ck-gather">${ings.map(x=>{const g=c.got[x.name];return`<li><button class="${g?'got':''}" data-act="cookgot" data-id="${esc(x.name)}" aria-pressed="${!!g}"><span class="rx-dot">${g?'✓':''}</span>${esc(x.name)}${x.have?'':'<small>Not in your kitchen</small>'}</button></li>`}).join('')}</ul><p class="pantry-short">Plus salt, oil and your usual spices.</p></div></div>
+<div class="cook-nav ck-nav"><button class="sec-button" data-act="cookexit">${ic('arrow-left')} Recipe</button><button class="primary-button" data-act="cooknext">${Object.values(c.got).filter(Boolean).length>=ings.length?"All set, let's cook":'Start step 1'} ${ic('arrow-right')}</button></div>`;
+  const s=steps[c.i],t=parseTimer(s),used=ings.filter(x=>mentions(s,x));
+  const R=52,C=2*Math.PI*R,onHere=c.timer&&c.timer.step===c.i,frac=onHere?left/(c.timer.m*60):1;
+  const timerUI=onHere?`<div class="ck-timer ${left===0?'done':''}" role="timer" aria-live="polite"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" class="trk"/><circle id="tring" cx="60" cy="60" r="${R}" class="arc" style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${(C*(1-frac)).toFixed(1)}" data-c="${C.toFixed(1)}" data-total="${c.timer.m*60}"/></svg><div class="ck-tread"><b id="tleft">${left===0?'Time!':fmt(left)}</b><button class="text-button" data-act="timerstop">${left===0?'OK':'Stop'}</button></div></div>`:t?`<button class="ck-tbtn" data-act="timer" data-m="${t}">⏱ Start ${mins(t)} timer</button>`:'';
+  return`${head}${pill}<div class="ck-stage${anim}"><div class="ck-card"><div class="ck-icon">${actIcon(s)}</div><div class="eyebrow">STEP ${c.i+1} OF ${n}</div><p class="ck-text">${hl(s,r)}</p>${used.length?`<div class="ck-uses"><span>You'll use</span>${used.map(x=>`<em>${esc(x.name)}</em>`).join('')}</div>`:''}${timerUI}</div>
+${c.i<n-1?`<div class="ck-next"><span>Up next</span><p>${esc(steps[c.i+1])}</p></div>`:`<div class="ck-next last"><span>Last step</span><p>Almost there. Plate it up! 🍽️</p></div>`}</div>
+<div class="cook-nav ck-nav"><button class="sec-button" data-act="cookprev">${ic('arrow-left')} Back</button><button class="primary-button" data-act="cooknext">${c.i===n-1?`I'm done 🎉`:`Next step ${ic('arrow-right')}`}</button></div>
+<p class="deck-hint" style="margin-top:12px">Swipe to move between steps · Screen stays on</p>`},
 favs:()=>{const list=Object.values(S.ud).filter(r=>r.favorite||r.cooked_count).sort((a,b)=>(b.favorite-a.favorite)||((b.cooked_count||0)-(a.cooked_count||0)));
   return`${back('Favourites','home')}<div class="page-heading"><h1>Your go-to<br>meals.</h1><p>Saved dishes and everything you've cooked.</p></div>
   ${S.guest?`<div class="empty-state"><big>♥</big>Create a free account to save favourites and track what you've cooked.<br><br><button class="primary-button" data-act="signin">Create account</button></div>`:list.length?`<div class="match-list">${list.map(u=>{const d=DB[u.dish_id];return`<button class="dish-row" data-act="recipe" data-id="${esc(d?u.dish_id:'')}" data-name="${esc(u.dish_name||'')}"><span class="dish-emoji">${esc(d?.emoji??'🍽️')}</span><div class="dish-copy"><h3>${esc(d?.name||u.dish_name)}</h3><p>${u.favorite?'♥ Saved':''}${u.favorite&&u.cooked_count?' · ':''}${u.cooked_count?`Cooked ${u.cooked_count}×`:''}${u.rating===1?' · 😋':u.rating===-1?' · 😕':''}</p></div></button>`}).join('')}</div>`:`<div class="empty-state"><big>♥</big>Nothing saved yet. Tap <strong>Save</strong> on any recipe, or finish one in Cook mode.</div>`}`},
@@ -707,7 +835,7 @@ deleteacct:()=>`${back('Delete account','home')}<div class="page-heading"><h1>De
 <button class="text-button" data-act="home">Keep my account</button></div>`
 };
 let tick;
-function render(){root.className=`screen screen-${S.screen}`;root.innerHTML=V[S.screen]();markJust();if(S.screen==='deck')bindDrag();clearInterval(tick);if(S.screen==='cook'&&S.cook&&S.cook.timer)tick=setInterval(timerTick,500)}
+function render(){root.className=`screen screen-${S.screen}`;root.innerHTML=V[S.screen]();markJust();if(S.screen==='deck')bindDrag();if(S.screen==='cook')cookAfter();clearInterval(tick);if(S.screen==='cook'&&S.cook&&S.cook.timer)tick=setInterval(timerTick,500)}
 let enterT;function go(s){S.screen=s;window.scrollTo(0,0);root.style.animation='none';void root.offsetWidth;root.style.animation='';root.dataset.enter='1';clearTimeout(enterT);enterT=setTimeout(()=>{delete root.dataset.enter},650);render()}
 let obT;function obNext(n){clearTimeout(obT);obT=setTimeout(()=>{S.ob.step=n;go(S.screen)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:180)}
 let justTap=null;function markJust(){if(!justTap)return;const{a,id}=justTap;justTap=null;if(root.dataset.enter)return;const el=[...root.querySelectorAll(`[data-act="${a}"]`)].find(x=>x.dataset.id===id);if(el){el.classList.remove('just');void el.offsetWidth;el.classList.add('just')}}
@@ -725,7 +853,7 @@ async function wakeOn(){try{if('wakeLock' in navigator)wake=await navigator.wake
 function wakeOff(){try{wake&&wake.release()}catch(e){}wake=null}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.screen==='cook')wakeOn()});
 function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.3);o.start(a.currentTime+t);o.stop(a.currentTime+t+.3)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}}
-function timerTick(){const c=S.cook;if(!c||!c.timer)return;const left=Math.max(0,Math.ceil((c.timer.end-Date.now())/1000));const el=$('#tleft');if(left===0&&!c.timer.rang){c.timer.rang=true;beep();render();return}if(el&&left>0)el.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`}
+function timerTick(){const c=S.cook;if(!c||!c.timer)return;const left=Math.max(0,Math.ceil((c.timer.end-Date.now())/1000));const el=$('#tleft');if(left===0&&!c.timer.rang){c.timer.rang=true;beep();if(c.voice)say(`Time is up for step ${c.timer.step+1}.`);render();return}if(el&&left>0)el.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;const rg=$('#tring');if(rg)rg.style.strokeDashoffset=(rg.dataset.c*(1-left/rg.dataset.total)).toFixed(1)}
 
 // ---------- swipe deck ----------
 let busy=false;
@@ -921,11 +1049,14 @@ document.addEventListener('click',async e=>{
     case 'report':log('report_problem',S.recipe&&S.recipe.dish?S.recipe.id:null);break;
     case 'fav':{const r=S.recipe,now=!(S.ud[r.id]||{}).favorite;if(await setUD(r.id,r.name,{favorite:now})){log('favorited',r.dish?r.id:null);toast(now?'Saved to favourites':'Removed from favourites');render()}break}
     case 'ai':askAI();break;
-    case 'cookstart':S.cook={i:0,timer:null,done:false,rating:null};log('cook_started',S.recipe.dish?S.recipe.id:null);wakeOn();go('cook');break;
-    case 'cooknext':{const n=(S.recipe.dish?S.recipe.dish.steps:S.recipe.ai.steps).length;if(S.cook.i<n-1){S.cook.i++;S.cook.timer=null;render()}else{S.cook.done=true;S.cook.timer=null;log('cooked',S.recipe.dish?S.recipe.id:null);if(!S.guest){const r=S.recipe,cur=S.ud[r.id]||{};setUD(r.id,r.name,{cooked_count:(cur.cooked_count||0)+1,last_cooked:new Date().toISOString()})}go('cook')}break}
-    case 'cookprev':if(S.cook.i>0){S.cook.i--;S.cook.timer=null;render()}break;
-    case 'cookexit':wakeOff();S.cook=null;go('recipe');break;
-    case 'timer':S.cook.timer={end:Date.now()+parseInt(b.dataset.m,10)*60000,rang:false};render();break;
+    case 'cookstart':S.cook={i:recIngs(S.recipe).length?-1:0,timer:null,done:false,rating:null,got:{},voice:S.cookVoice||false,spoke:null,anim:null,started:Date.now()};log('cook_started',S.recipe.dish?S.recipe.id:null);wakeOn();go('cook');break;
+    case 'cooknext':{const n=(S.recipe.dish?S.recipe.dish.steps:S.recipe.ai.steps).length;if(S.cook.i<n-1){S.cook.i++;S.cook.anim='next';render();window.scrollTo(0,0)}else{S.cook.done=true;S.cook.confetti=true;S.cook.timer=null;try{speechSynthesis.cancel()}catch(e){}if(S.cook.voice)say('Well done! You cooked it.');log('cooked',S.recipe.dish?S.recipe.id:null);if(!S.guest){const r=S.recipe,cur=S.ud[r.id]||{};setUD(r.id,r.name,{cooked_count:(cur.cooked_count||0)+1,last_cooked:new Date().toISOString()})}go('cook')}break}
+    case 'cookprev':if(S.cook.i>(recIngs(S.recipe).length?-1:0)){S.cook.i--;S.cook.anim='prev';render();window.scrollTo(0,0)}break;
+    case 'cookgot':S.cook.got[id]=!S.cook.got[id];render();break;
+    case 'cookgoto':S.cook.anim=+id>S.cook.i?'next':'prev';S.cook.i=+id;render();break;
+    case 'cookvoice':S.cook.voice=!S.cook.voice;S.cookVoice=S.cook.voice;S.cook.spoke=null;if(!S.cook.voice){try{speechSynthesis.cancel()}catch(e){}}if(S.cook.voice&&!speakOk)toast('Read aloud is not supported on this browser.');render();break;
+    case 'cookexit':wakeOff();try{speechSynthesis.cancel()}catch(e){}S.cook=null;go('recipe');break;
+    case 'timer':{const mm=parseInt(b.dataset.m,10);S.cook.timer={end:Date.now()+mm*60000,rang:false,m:mm,step:S.cook.i};render();break}
     case 'timerstop':S.cook.timer=null;render();break;
     case 'rate':{const v=parseInt(b.dataset.v,10);S.cook.rating=v;render();if(S.guest){needAccount('save ratings');break}const r=S.recipe;await setUD(r.id,r.name,{rating:v});log('rated',r.dish?r.id:null,{v});break}
     case 'cookfinish':wakeOff();S.cook=null;toast('Nice cooking! 🎉');home();break;
